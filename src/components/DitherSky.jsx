@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { starField } from './skyStars';
+import { currentSun, skyLight, starField } from './sky';
 
-// One full-screen fragment shader: a dusk sky quantized through a 4x4 Bayer matrix.
+// One full-screen fragment shader: the real sky over Edmonton (sun-lit colours, live stars) quantized through a 4x4 Bayer matrix.
 // Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
 const PIXEL = 4;
 const FPS = 30;
@@ -21,6 +21,12 @@ uniform float uVh;     // viewport height in css px, so band width is set in px
 uniform vec3 uTint;    // hovered project's sky hue
 uniform float uTintAmt;
 uniform sampler2D uStars; // real stars over Edmonton, one byte per sky cell (row 0 = top)
+uniform vec3 uZenith;     // sky colours for the sun's current altitude (see sky.js STOPS)
+uniform vec3 uHorizon;
+uniform vec3 uGlow;
+uniform float uGlowAmt;
+uniform float uGlowX;     // where the sun's glow meets the horizon: west left, east right
+uniform float uStarVis;   // stars fade out as the sky brightens
 
 float bayer(vec2 a){
   a = floor(mod(a, 4.));
@@ -50,14 +56,15 @@ void main(){
   float t = uTime * .025;
   float f = noise(uv * 3. + vec2(t, -t * .6)) * .6 + noise(uv * 7. - vec2(t * 1.4, 0.)) * .3;
 
-  vec3 teal  = vec3(.30, .50, .60);
-  vec3 blue  = vec3(.23, .26, .60);
-  vec3 pink  = vec3(.88, .14, .29);
   vec3 navy  = vec3(.08, .09, .20);
   vec3 night = vec3(.035, .04, .075);
 
-  vec3 col = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
-  col = mix(col, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
+  // zenith down to horizon, then the sun's glow: widest at the horizon, reaching up the sky on its side
+  vec3 col = mix(uZenith, uHorizon, smoothstep(0., .75, uv.y + f * .25));
+  float gx = (uv.x - uGlowX) * aspect;
+  float glow = exp(-gx * gx * .55) * (.5 + .5 * smoothstep(0., .75, uv.y));
+  glow = clamp(glow * (.6 + f * .9), 0., 1.);
+  col = mix(col, uGlow, glow * uGlowAmt);
   col = mix(col, navy, smoothstep(.45, 1., uv.y + f * .1));
 
   // scrolling sinks the camera: the sky drains toward night so reading text sits on dark
@@ -68,7 +75,7 @@ void main(){
   float band = max(max(exp(-dy.x * dy.x), exp(-dy.y * dy.y)), max(exp(-dy.z * dy.z), exp(-dy.w * dy.w)));
   float local = sink * (1. - band * .8);
   // keep a faint indigo/pink dither alive behind reading text instead of flat black
-  vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + pink * .07 * smoothstep(.55, 1., uv.x + f * .3);
+  vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + uGlow * .08 * uGlowAmt * exp(-gx * gx * .3);
   // a hovered project tints the deep sky toward its hue
   deep = mix(deep, mix(deep, uTint, .45 + f * .35), uTintAmt * .3);
   col = mix(col, deep, local);
@@ -91,7 +98,7 @@ void main(){
   // scintillation: each star flickers at its own rate, two out-of-step sines so it never reads as a metronome
   float ph = hash(cell + 3.) * 6.28, rate = 1.2 + hash(cell + 7.) * 2.4;
   star *= .55 + .45 * (.5 + .25 * sin(uTime * rate + ph) + .25 * sin(uTime * rate * 2.7 + ph * 1.7));
-  q = mix(q, vec3(1.), clamp(star, 0., 1.));
+  q = mix(q, vec3(1.), clamp(star * uStarVis, 0., 1.));
 
   gl_FragColor = vec4(q, 1.);
 }`;
@@ -146,6 +153,16 @@ export default function DitherSky() {
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) {
       gl.texParameteri(gl.TEXTURE_2D, k, v);
     }
+    const light = ['uZenith', 'uHorizon', 'uGlow', 'uGlowAmt', 'uGlowX', 'uStarVis'].map(n => gl.getUniformLocation(program, n));
+    const setLight = () => {
+      const l = skyLight(currentSun());
+      gl.uniform3fv(light[0], l.zenith);
+      gl.uniform3fv(light[1], l.horizon);
+      gl.uniform3fv(light[2], l.glow);
+      gl.uniform1f(light[3], l.glowAmt);
+      gl.uniform1f(light[4], l.glowX);
+      gl.uniform1f(light[5], l.stars);
+    };
     const uploadStars = () => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, canvas.width, canvas.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, starField(canvas.width, canvas.height));
     };
@@ -227,10 +244,11 @@ export default function DitherSky() {
     };
 
     const onResize = () => { resize(); onStatic(); };
-    const skyTurn = setInterval(() => { uploadStars(); if (reduced) onStatic(); }, 60000);
+    const skyTurn = setInterval(() => { uploadStars(); setLight(); if (reduced) onStatic(); }, 60000);
 
     breaks = [...document.querySelectorAll('[data-sky-break]')].slice(0, 4);
     resize();
+    setLight();
     draw(start);
     window.addEventListener('sky:tint', onTint);
     window.addEventListener('resize', onResize);
