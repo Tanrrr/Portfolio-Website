@@ -1,0 +1,198 @@
+import { useEffect, useRef } from 'react';
+
+// One full-screen fragment shader: a dusk sky quantized through a 4x4 Bayer matrix.
+// Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
+const PIXEL = 4;
+const FPS = 30;
+
+const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+
+const FRAG = `
+precision mediump float;
+uniform vec2 uRes;
+uniform vec2 uMouse;
+uniform float uTime;
+uniform float uScroll;
+uniform float uLens;
+
+float bayer(vec2 a){
+  a = floor(mod(a, 4.));
+  int x = int(a.x); int y = int(a.y);
+  if (y == 0) { if (x == 0) return 0.;  if (x == 1) return 8.;  if (x == 2) return 2.;  return 10.; }
+  if (y == 1) { if (x == 0) return 12.; if (x == 1) return 4.;  if (x == 2) return 14.; return 6.; }
+  if (y == 2) { if (x == 0) return 3.;  if (x == 1) return 11.; if (x == 2) return 1.;  return 9.; }
+  if (x == 0) return 15.; if (x == 1) return 7.; if (x == 2) return 13.; return 5.;
+}
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y);
+}
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes;
+  uv.y = 1. - uv.y;
+  float aspect = uRes.x / uRes.y;
+
+  // cursor warp: push the field away from the pointer
+  vec2 d = (uv - uMouse) * vec2(aspect, 1.);
+  float w = exp(-dot(d, d) * 18.);
+  uv += (uv - uMouse) * w * uLens * .22;
+
+  float t = uTime * .025;
+  float f = noise(uv * 3. + vec2(t, -t * .6)) * .6 + noise(uv * 7. - vec2(t * 1.4, 0.)) * .3;
+
+  vec3 teal  = vec3(.30, .50, .60);
+  vec3 blue  = vec3(.23, .26, .60);
+  vec3 pink  = vec3(.88, .14, .29);
+  vec3 navy  = vec3(.08, .09, .20);
+  vec3 night = vec3(.035, .04, .075);
+
+  vec3 col = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
+  col = mix(col, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
+  col = mix(col, navy, smoothstep(.45, 1., uv.y + f * .1));
+
+  // scrolling sinks the camera: the sky drains toward night so reading text sits on dark
+  float sink = smoothstep(0., 1., uScroll);
+  // keep a faint indigo/pink dither alive behind reading text instead of flat black
+  vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + pink * .07 * smoothstep(.55, 1., uv.x + f * .3);
+  col = mix(col, deep, sink);
+
+  // the lens: under the cursor the dither cells shear sideways and the field lifts toward bone,
+  // so the warp reads at cell scale rather than as a soft colour shift
+  float lens = w * uLens * (1. - smoothstep(0., .25, sink));
+  vec2 shear = gl_FragCoord.xy + vec2(floor(lens * 11.), floor(lens * 5.));
+  col = mix(col, col + vec3(.22, .2, .18), lens * .8);
+
+  float thr = (bayer(shear) + .5) / 16.;
+  // 4 colour levels in open sky; more levels behind reading text so the dither stays visible but quiet
+  float levels = mix(4., 14., sink);
+  vec3 q = floor(col * levels + thr) / levels;
+
+  vec2 cell = floor(gl_FragCoord.xy);
+  // stars live only in open sky; they would read as stray punctuation inside text runs
+  float star = step(.997, hash(cell)) * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
+  star *= .6 + .4 * sin(uTime * 1.3 + hash(cell + 3.) * 6.28);
+  q = mix(q, vec3(1.), clamp(star, 0., 1.));
+
+  gl_FragColor = vec4(q, 1.);
+}`;
+
+function compile(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+
+export default function DitherSky() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    if (!gl) {
+      canvas.dataset.fallback = 'true'; // CSS gradient in index.css takes over
+      return undefined;
+    }
+
+    let program;
+    try {
+      program = gl.createProgram();
+      gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
+      gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(program);
+      gl.useProgram(program);
+    } catch (err) {
+      console.error('DitherSky: shader failed, using CSS fallback', err);
+      canvas.dataset.fallback = 'true';
+      return undefined;
+    }
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const u = name => gl.getUniformLocation(program, name);
+    const uRes = u('uRes'), uMouse = u('uMouse'), uTime = u('uTime'), uScroll = u('uScroll'), uLens = u('uLens');
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const target = { x: 0.74, y: 0.4 };
+    const mouse = { ...target };
+    let lensOn = 0; // the lens appears only once a real pointer has moved (touch and keyboard users never get a resting bloom)
+    let lens = 0;
+    let raf = 0;
+    let last = 0;
+    const start = performance.now();
+
+    const resize = () => {
+      canvas.width = Math.ceil(window.innerWidth / PIXEL);
+      canvas.height = Math.ceil(window.innerHeight / PIXEL);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+    };
+
+    const draw = now => {
+      mouse.x += (target.x - mouse.x) * 0.08;
+      mouse.y += (target.y - mouse.y) * 0.08;
+      // descend out of the sky after the hero, rise back into it at the contact section
+      const vh = Math.max(window.innerHeight, 1);
+      const fromTop = window.scrollY / (vh * 1.1);
+      const fromBottom = (document.documentElement.scrollHeight - window.scrollY - vh) / (vh * 0.9);
+      // the closing rise stops a third short so the contact form stays readable
+      const scroll = Math.min(fromTop, Math.max(fromBottom, 0.35));
+      lens += (lensOn - lens) * 0.06;
+      gl.uniform2f(uMouse, mouse.x, mouse.y);
+      gl.uniform1f(uLens, lens);
+      gl.uniform1f(uTime, reduced ? 0 : (now - start) / 1000);
+      gl.uniform1f(uScroll, Math.min(Math.max(scroll, 0), 1));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+
+    const loop = now => {
+      raf = requestAnimationFrame(loop);
+      if (now - last < 1000 / FPS) return;
+      last = now;
+      draw(now);
+    };
+
+    const onMove = e => {
+      target.x = e.clientX / window.innerWidth;
+      target.y = e.clientY / window.innerHeight;
+      if (e.pointerType === "mouse") lensOn = 1;
+    };
+    const onStatic = () => draw(performance.now());
+    const onVisibility = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden && !reduced) raf = requestAnimationFrame(loop);
+    };
+
+    const onResize = () => { resize(); onStatic(); };
+
+    resize();
+    draw(start);
+    window.addEventListener('resize', onResize);
+    if (reduced) {
+      window.addEventListener('scroll', onStatic, { passive: true });
+    } else {
+      window.addEventListener('pointermove', onMove, { passive: true });
+      document.addEventListener('visibilitychange', onVisibility);
+      raf = requestAnimationFrame(loop);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onStatic);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return <canvas ref={ref} className="sky" aria-hidden="true" />;
+}

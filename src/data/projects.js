@@ -2,10 +2,10 @@ export const PROJECTS = [
   {
     id: "iceiq",
     title: "IceIQ",
-    tagline: "Multi-user fantasy hockey analytics SaaS",
+    tagline: "Multi-user fantasy sports analytics SaaS",
     description:
-      "IceIQ links to a user's Yahoo Fantasy account and turns their league data into standings, power rankings, a luck index, performance heatmaps, and auto-generated weekly recaps. The backend is fully serverless: Lambda functions behind API Gateway sync league data from the Yahoo Fantasy API, fan out daily sync jobs through SQS, and compute analytics into DynamoDB. Clerk handles authentication (email, Google, Apple) and every API call is JWT-authorized and scoped to the user's own leagues.",
-    stack: ["React", "AWS Lambda", "API Gateway", "DynamoDB", "SQS", "Clerk", "Yahoo Fantasy API"],
+      "IceIQ connects to a user's Yahoo Fantasy Hockey or ESPN Fantasy Football leagues and turns them into standings, power rankings, a luck index, performance heatmaps, and auto-generated weekly recaps. The backend is fully serverless: Lambda functions behind API Gateway link each provider, a daily EventBridge cron fans sync jobs out through SQS, and a compute stage publishes analytics into a single DynamoDB table, with dead-letter queues and cleanup on every stage. Clerk handles authentication (email, Google, Apple) and every API call is JWT-authorized and scoped to the user's own leagues.",
+    stack: ["React", "Vite", "AWS Lambda", "API Gateway", "SQS", "EventBridge", "DynamoDB", "Clerk", "Yahoo & ESPN APIs"],
     metrics: [
       { label: "Active users", value: "100+" },
       { label: "Monthly infra cost", value: "$0" },
@@ -13,6 +13,24 @@ export const PROJECTS = [
     ],
     live: "https://fantasy.tannerbronson.ca",
     featured: true,
+  },
+  {
+    id: "fhprojections",
+    title: "fhprojections",
+    tagline: "NHL research database and projection engine",
+    description:
+      "Every NHL event, shot, shift, player-game and goalie-game since 2010-11, pulled from the public NHL API into DuckDB alongside MoneyPuck's shot data. On top of it sit an out-of-sample expected-goals model, a stat stability study, and rest-of-season projections simulated 2,000 times over each player's real remaining schedule.",
+    stack: ["Python", "DuckDB", "pandas", "LightGBM", "SciPy", "NHL API"],
+    outcome: "Every season of play-by-play since 2010-11 in one local database, with its own xG model and a backtest that replays past seasons to check the projections.",
+  },
+  {
+    id: "hearth",
+    title: "Hearth",
+    tagline: "Local smart-home control panel",
+    description:
+      "A browser control panel that talks to every device in the house directly over the LAN, with no cloud accounts: Rokus, Bluesound speakers, Kasa dimmers, a Govee light, Marantz and Pioneer receivers, and Bond fans and shades, each over its own native protocol. Changes push to the browser live, with presence detection and offline alerts.",
+    stack: ["Node.js", "LAN protocols (ECP, BluOS, eISCP, HEOS, UDP)"],
+    outcome: "Seven kinds of devices behind one live dashboard, with zero npm dependencies.",
   },
   {
     id: "draftnight",

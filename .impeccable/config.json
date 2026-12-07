@@ -1,0 +1,926 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T01:41:48.030Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T01:41:48.223Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T01:41:48.439Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T01:41:48.651Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T01:41:48.853Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T01:41:49.069Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T01:41:49.299Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T01:41:49.516Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T01:41:49.735Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T01:41:49.953Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T01:41:50.161Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T01:41:50.364Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T01:41:50.559Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T01:41:50.754Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T01:41:50.951Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T01:41:51.158Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:43:54.140Z",
+        "reason": "agent decision: throwaway mockup; nixie plasma glow is literal to the form"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:43.600Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:43.791Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:43.977Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:44.177Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:44.368Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T01:44:44.556Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:44.753Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:44.985Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:45.202Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:45.402Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:45.610Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T01:44:45.827Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:46.028Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:46.219Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:46.404Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:46.592Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:46.788Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T01:44:47.025Z",
+        "reason": "agent decision: throwaway decision-round mockup, not shipping UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:03.770Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:04.111Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:04.343Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:04.545Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:04.768Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:04.970Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:05.176Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:05.391Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:05.596Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:05.804Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:06.013Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:06.232Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:06.435Z",
+        "reason": "agent decision: decision-round mockups predate DESIGN.md and use their own direction's fonts"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:06.640Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:12.416Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:12.643Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:13.055Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:13.262Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:13.466Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:13.664Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:13.862Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/assigned.html"
+        ],
+        "createdAt": "2026-12-07T02:04:14.082Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:14.305Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:14.513Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:14.921Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:15.130Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:15.328Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:15.546Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:15.755Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/model-pick.html"
+        ],
+        "createdAt": "2026-12-07T02:04:15.964Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:16.192Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:16.467Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:16.883Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:17.089Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:17.286Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:17.489Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:17.703Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/challenger-hypercard.html"
+        ],
+        "createdAt": "2026-12-07T02:04:17.914Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:18.215Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:18.423Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:18.841Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:19.044Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:19.248Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:19.463Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:19.707Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/canon.html"
+        ],
+        "createdAt": "2026-12-07T02:04:19.962Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:20.197Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:20.389Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:20.785Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:20.986Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:21.207Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:21.654Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-shader.html"
+        ],
+        "createdAt": "2026-12-07T02:04:21.863Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:22.059Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:22.264Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:22.689Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:22.889Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:23.107Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:23.542Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-nixie.html"
+        ],
+        "createdAt": "2026-12-07T02:04:23.758Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:23.962Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:24.169Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:24.659Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:24.866Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:25.087Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:25.487Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/src/r1-crease.html"
+        ],
+        "createdAt": "2026-12-07T02:04:25.704Z",
+        "reason": "agent decision: throwaway decision-round mockup, predates DESIGN.md"
+      }
+    ]
+  }
+}
