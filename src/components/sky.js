@@ -89,7 +89,9 @@ export function starField(w, h, date = new Date()) {
       if (alt <= 0) continue;
       const { ra, dec } = equatorial(alt, az, t);
       const g = galactic(ra, dec);
-      out[(y * w + x) * 2 + 1] = Math.round(255 * milkyWay(g.l, g.b));
+      // atmospheric extinction: fade out over the last 15° above the horizon, which curves up at the screen edges
+      const e = Math.min(1, alt / 15), fade = e * e * (3 - 2 * e);
+      out[(y * w + x) * 2 + 1] = Math.round(255 * milkyWay(g.l, g.b) * fade);
     }
   }
   for (let i = 0; i < STARS.length; i += 3) {
