@@ -69,7 +69,7 @@ export default function Contact() {
         <div className="md:col-span-6">
           <h2 className="text-[64px] font-extrabold leading-[.9] tracking-[-0.04em] md:text-[96px]">Say hi.</h2>
           <p className="mt-6 max-w-[40ch] text-[20px] font-light leading-[1.5]">
-            Open to internships and new-grad roles, and happy to talk about anything you're building.
+            Looking for Summer 2027 software engineering internships, and happy to talk about anything you're building.
           </p>
           <a href={`mailto:${EMAIL}`} className="link-line mt-8 break-all text-[22px] md:text-[26px]">{EMAIL}</a>
           <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
@@ -96,7 +96,7 @@ export default function Contact() {
 
       <footer className="rule mt-28 flex flex-wrap justify-between gap-4 pt-6 md:mt-40">
         <p className="text-[15px] font-light text-dim">© {new Date().getFullYear()} Tanner Bronson</p>
-        <p className="text-[15px] font-light text-dim">Sky rendered live, dithered through a 4×4 Bayer matrix</p>
+        <p className="text-[15px] font-light text-dim">Sun and stars placed live for 53.55° N, facing 12.5°, dithered through a 4×4 Bayer matrix</p>
       </footer>
     </section>
   );

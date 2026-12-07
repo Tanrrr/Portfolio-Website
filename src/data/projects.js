@@ -4,7 +4,7 @@ export const PROJECTS = [
     title: "IceIQ",
     tagline: "Multi-user fantasy sports analytics SaaS",
     description:
-      "IceIQ connects to a user's Yahoo Fantasy Hockey or ESPN Fantasy Football leagues and turns them into standings, power rankings, a luck index, performance heatmaps, and auto-generated weekly recaps. The backend is fully serverless: Lambda functions behind API Gateway link each provider, a daily EventBridge cron fans sync jobs out through SQS, and a compute stage publishes analytics into a single DynamoDB table, with dead-letter queues and cleanup on every stage. Clerk handles authentication (email, Google, Apple) and every API call is JWT-authorized and scoped to the user's own leagues.",
+      "IceIQ connects to a user's Yahoo Fantasy Hockey or ESPN Fantasy Football leagues and turns them into standings, power rankings, a luck index, performance heatmaps, and auto-generated weekly recaps. Clerk handles sign-in (email, Google, Apple), and every API call is JWT-authorized and scoped to the user's own leagues.",
     stack: ["React", "Vite", "AWS Lambda", "API Gateway", "SQS", "EventBridge", "DynamoDB", "Clerk", "Yahoo & ESPN APIs"],
     metrics: [
       { label: "Active users", value: "100+" },

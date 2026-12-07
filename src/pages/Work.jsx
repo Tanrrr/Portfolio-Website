@@ -34,9 +34,9 @@ function Matchup() {
         <span>{you.team} <span className="font-light text-dim">(you)</span></span>
         <span className="text-right">{them.team}</span>
       </div>
-      <div className="mt-4 flex items-end justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
         <span className="text-[56px] font-extrabold leading-[.85] tracking-[-0.045em] text-bone/40 md:text-[104px] xl:text-[128px]">{you.score}</span>
-        <span className="pb-2 text-center">
+        <span className="order-last w-full pb-2 text-center sm:order-none sm:w-auto">
           <span className="block text-[13px] font-light text-dim">Margin</span>
           <span className="font-mono text-[18px] tabular-nums md:text-[24px]">{WEEK.margin}</span>
         </span>

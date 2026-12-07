@@ -3,7 +3,8 @@ import { currentSun, skyLight, starField } from './sky';
 
 // One full-screen fragment shader: the real sky over Edmonton (sun-lit colours, live stars) quantized through a 4x4 Bayer matrix.
 // Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
-const PIXEL = 4;
+// phones get finer cells: 4 css px reads as coarse on a small screen
+const PIXEL = typeof window !== 'undefined' && window.innerWidth < 640 ? 3 : 4;
 const FPS = 30;
 const DEEP_FPS = 10; // once the sky has sunk behind reading text and nothing is moving, it barely changes
 
@@ -20,7 +21,7 @@ uniform vec4 uBands;   // viewport y (0 top..1 bottom) of up to four section bre
 uniform float uVh;     // viewport height in css px, so band width is set in px
 uniform vec3 uTint;    // hovered project's sky hue
 uniform float uTintAmt;
-uniform sampler2D uStars; // real stars over Edmonton, one byte per sky cell (row 0 = top)
+uniform sampler2D uStars; // per sky cell (row 0 = top): r = star brightness, a = Milky Way glow
 uniform vec3 uZenith;     // sky colours for the sun's current altitude (see sky.js STOPS)
 uniform vec3 uHorizon;
 uniform vec3 uGlow;
@@ -68,6 +69,9 @@ void main(){
   float gx = (uv.x - uGlowX) * aspect;
   float glow = exp(-gx * gx * .55) * (.5 + .5 * smoothstep(0., .75, uv.y));
   live = mix(live, uGlow, clamp(glow * (.6 + f * .9), 0., 1.) * uGlowAmt);
+  // the Milky Way, where it really is tonight: a cool, clumpy haze that fades with daylight like the stars
+  vec4 skyMap = texture2D(uStars, vec2(gl_FragCoord.x / uRes.x, 1. - gl_FragCoord.y / uRes.y));
+  live += vec3(.46, .48, .70) * skyMap.a * uStarVis * (.4 + f * 1.1);
   // deeper in the page (section bands, the closing rise at contact) the sky is always the signature dusk
   vec3 dusk = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
   dusk = mix(dusk, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
@@ -94,13 +98,14 @@ void main(){
   col = mix(col, col + vec3(.22, .2, .18), lens * .8);
 
   float thr = (bayer(shear) + .5) / 16.;
-  // 4 colour levels in open sky; more levels behind reading text so the dither stays visible but quiet
-  float levels = mix(4., 14., local);
+  // open sky: 6 levels for the hero's live sky (night and day gradients are subtle and turn to checkerboard at 4),
+  // the chunky 4 for the dusk deeper down; more levels behind reading text so the dither stays visible but quiet
+  float levels = mix(mix(6., 4., smoothstep(0., 1., uDepth)), 14., local);
   vec3 q = floor(col * levels + thr) / levels;
 
   vec2 cell = floor(gl_FragCoord.xy);
   // stars live only in open sky; they would read as stray punctuation inside text runs
-  float sv = texture2D(uStars, vec2(gl_FragCoord.x / uRes.x, 1. - gl_FragCoord.y / uRes.y)).r;
+  float sv = skyMap.r;
   float star = sv * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
   // scintillation: each star flickers at its own rate, two out-of-step sines so it never reads as a metronome
   float ph = hash(cell + 3.) * 6.28, rate = 1.2 + hash(cell + 7.) * 2.4;
@@ -172,7 +177,7 @@ export default function DitherSky() {
       gl.uniform1f(light[5], l.stars);
     };
     const uploadStars = () => {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, canvas.width, canvas.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, starField(canvas.width, canvas.height));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, canvas.width, canvas.height, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, starField(canvas.width, canvas.height));
     };
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

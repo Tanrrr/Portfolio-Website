@@ -35,18 +35,60 @@ function project(alt, az) {
   };
 }
 
-// Luminance bitmap (row 0 = top) the size of the sky canvas, one byte per cell.
+// Inverse of project(): which alt/az a point of the view shows.
+export function unproject(x, y) {
+  const a0 = CENTER_ALT * rad, rho = Math.hypot(x, y);
+  if (rho < 1e-9) return { alt: CENTER_ALT, az: SITE.facing };
+  const c = 2 * Math.atan(rho / 2);
+  const alt = Math.asin(Math.cos(c) * Math.sin(a0) + (y * Math.sin(c) * Math.cos(a0)) / rho);
+  const dz = Math.atan2(x * Math.sin(c), rho * Math.cos(a0) * Math.cos(c) - y * Math.sin(a0) * Math.sin(c));
+  return { alt: alt / rad, az: (SITE.facing + dz / rad + 360) % 360 };
+}
+
+// alt/az back to right ascension/declination at a given sidereal time
+export function equatorial(alt, az, lstDeg, lat = SITE.lat) {
+  const a = alt * rad, A = az * rad, p = lat * rad;
+  const dec = Math.asin(Math.sin(a) * Math.sin(p) + Math.cos(a) * Math.cos(p) * Math.cos(A));
+  const h = Math.atan2(-Math.cos(a) * Math.sin(A), Math.cos(p) * Math.sin(a) - Math.sin(p) * Math.cos(a) * Math.cos(A));
+  return { ra: (lstDeg - h / rad + 720) % 360, dec: dec / rad };
+}
+
+// galactic longitude/latitude (IAU J2000 pole), degrees
+export function galactic(ra, dec) {
+  const d = dec * rad, dG = 27.12825 * rad, da = (ra - 192.85948) * rad;
+  const b = Math.asin(Math.sin(d) * Math.sin(dG) + Math.cos(d) * Math.cos(dG) * Math.cos(da));
+  const l = 122.93192 - Math.atan2(Math.cos(d) * Math.sin(da), Math.sin(d) * Math.cos(dG) - Math.cos(d) * Math.sin(dG) * Math.cos(da)) / rad;
+  return { l: (l + 720) % 360, b: b / rad };
+}
+
+// Milky Way glow: a narrow core along the galactic plane plus a wide halo, brightest toward the galactic centre
+export function milkyWay(l, b) {
+  const core = Math.exp(-((b / 9) ** 2)), halo = 0.25 * Math.exp(-((b / 22) ** 2));
+  return Math.min(1, (core + halo) * (0.45 + 0.275 * (1 + Math.cos(l * rad))));
+}
+
+// Two bytes per sky cell (row 0 = top), the size of the sky canvas: [star brightness, Milky Way glow].
 export function starField(w, h, date = new Date()) {
-  const out = new Uint8Array(w * h);
+  const out = new Uint8Array(w * h * 2);
   const span = 2 * Math.tan(((TOP_ALT - CENTER_ALT) * rad) / 2); // projected height from centre to top edge
   const scale = (HORIZON_Y * h) / (2 * span);
   const cy = (HORIZON_Y / 2) * h;
   const t = lst(date);
   const plot = (x, y, v) => {
     if (x < 0 || y < 0 || x >= w || y >= h) return;
-    const i = y * w + x;
+    const i = (y * w + x) * 2;
     out[i] = Math.max(out[i], v);
   };
+  // Milky Way, sampled every cell above the horizon
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const { alt, az } = unproject((x - w / 2) / scale, (cy - y) / scale);
+      if (alt <= 0) continue;
+      const { ra, dec } = equatorial(alt, az, t);
+      const g = galactic(ra, dec);
+      out[(y * w + x) * 2 + 1] = Math.round(255 * milkyWay(g.l, g.b));
+    }
+  }
   for (let i = 0; i < STARS.length; i += 3) {
     const { alt, az } = altAz(STARS[i], STARS[i + 1], t);
     if (alt < 0) continue;
