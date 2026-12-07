@@ -71,11 +71,15 @@ export function milkyWay(l, b) {
 }
 
 // Two bytes per sky cell (row 0 = top), the size of the sky canvas: [star brightness, Milky Way glow].
+// projected units -> sky cells for a w x h canvas
+function frame(w, h) {
+  const span = 2 * Math.tan(((TOP_ALT - CENTER_ALT) * rad) / 2); // projected height from centre to top edge
+  return { scale: (HORIZON_Y * h) / (2 * span), cy: (HORIZON_Y / 2) * h };
+}
+
 export function starField(w, h, date = new Date()) {
   const out = new Uint8Array(w * h * 2);
-  const span = 2 * Math.tan(((TOP_ALT - CENTER_ALT) * rad) / 2); // projected height from centre to top edge
-  const scale = (HORIZON_Y * h) / (2 * span);
-  const cy = (HORIZON_Y / 2) * h;
+  const { scale, cy } = frame(w, h);
   const t = lst(date);
   const plot = (x, y, v) => {
     if (x < 0 || y < 0 || x >= w || y >= h) return;
@@ -160,4 +164,74 @@ export function currentSun(date = new Date()) {
     if (Number.isFinite(alt)) return { alt, az: Number.isFinite(az) ? az : 270 };
   }
   return sunPosition(date);
+}
+
+// Moon, low-precision (~0.5°, plenty at this cell size): position plus illuminated fraction from its elongation.
+export function moonPosition(date = new Date()) {
+  const d = date.getTime() / 86400000 + 2440587.5 - 2451545;
+  const M = (134.963 + 13.064993 * d) * rad, F = (93.272 + 13.22935 * d) * rad;
+  const lon = (218.316 + 13.176396 * d + 6.289 * Math.sin(M)) * rad, lat = 5.128 * Math.sin(F) * rad;
+  const eps = 23.439 * rad;
+  const ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(lat) * Math.sin(eps), Math.cos(lon)) / rad;
+  const dec = Math.asin(Math.sin(lat) * Math.cos(eps) + Math.cos(lat) * Math.sin(eps) * Math.sin(lon)) / rad;
+  const g = (357.528 + 0.9856003 * d) * rad;
+  const sunLon = (280.46 + 0.9856474 * d + 1.915 * Math.sin(g)) * rad;
+  const k = (1 - Math.cos(lat) * Math.cos(lon - sunLon)) / 2;
+  return { ...altAz((ra + 360) % 360, dec, lst(date)), k };
+}
+
+// ?moon=30,40,0.6 previews a moon altitude, azimuth and illuminated fraction
+export function currentMoon(date = new Date()) {
+  const q = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('moon');
+  if (q) {
+    const [alt, az, k] = q.split(',').map(Number);
+    if ([alt, az, k].every(Number.isFinite)) return { alt, az, k };
+  }
+  return moonPosition(date);
+}
+
+const toVec = ({ alt, az }) => [Math.cos(alt * rad) * Math.sin(az * rad), Math.cos(alt * rad) * Math.cos(az * rad), Math.sin(alt * rad)];
+
+// Where the moon sits on a w x h sky canvas (cells, GL y-up), its radius, lit fraction, and the screen direction of
+// the sun, which its bright limb faces. null when it is below the horizon or out of frame.
+export function moonView(moon, sun, w, h) {
+  if (moon.alt < 2) return null;
+  const { scale, cy } = frame(w, h);
+  const at = p => p && { x: w / 2 + p.x * scale, y: h - (cy - p.y * scale) };
+  const m = at(project(moon.alt, moon.az));
+  if (!m || m.x < -10 || m.x > w + 10 || m.y > h + 10) return null;
+  // a point a step along the great circle toward the sun gives the limb direction
+  const a = toVec(moon), b = toVec(sun);
+  const v = a.map((x, i) => x * 0.97 + b[i] * 0.03), n = Math.hypot(...v);
+  const t = at(project(Math.asin(v[2] / n) / rad, ((Math.atan2(v[0], v[1]) / rad) + 360) % 360)) || m;
+  const dx = t.x - m.x, dy = t.y - m.y, dl = Math.hypot(dx, dy) || 1;
+  // ponytail: drawn ~6x true size, a true-scale moon would be two cells
+  return { x: m.x, y: m.y, r: Math.max(6, Math.round(h * 0.05)), k: moon.k, dir: [dx / dl, dy / dl] };
+}
+
+// Edmonton's weather right now, from Open-Meteo (no key): puffy = low/mid cloud cover, wispy = high (cirrus), both 0..1,
+// and the wind as a drift direction across the view. ?clouds=puffy,wispy previews; any failure means a clear, still sky.
+export async function weather() {
+  const q = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('clouds');
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const wind = (from, kmh) => {
+    const rel = (from + 180 - SITE.facing) * rad; // clouds travel away from where the wind blows from
+    return [Math.sin(rel) * kmh, Math.cos(rel) * kmh];
+  };
+  if (q) {
+    const [puffy, wispy = 0] = q.split(',').map(Number);
+    if (Number.isFinite(puffy)) return { puffy: clamp(puffy), wispy: clamp(wispy || 0), wind: wind(247, 12) };
+  }
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${SITE.lat}&longitude=${SITE.lon}&current=cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_direction_10m`);
+    const c = (await r.json())?.current ?? {};
+    const pct = v => (Number.isFinite(v) ? clamp(v / 100) : 0);
+    return {
+      puffy: Math.max(pct(c.cloud_cover_low), pct(c.cloud_cover_mid)),
+      wispy: pct(c.cloud_cover_high),
+      wind: wind(Number(c.wind_direction_10m) || 0, Number(c.wind_speed_10m) || 0),
+    };
+  } catch {
+    return { puffy: 0, wispy: 0, wind: [0, 0] };
+  }
 }

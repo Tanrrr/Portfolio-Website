@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { currentSun, skyLight, starField } from './sky';
+import { currentMoon, currentSun, moonView, skyLight, starField, weather } from './sky';
 
 // One full-screen fragment shader: the real sky over Edmonton (sun-lit colours, live stars) quantized through a 4x4 Bayer matrix.
 // Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
@@ -29,6 +29,10 @@ uniform float uGlowAmt;
 uniform float uGlowX;     // where the sun's glow meets the horizon: west left, east right
 uniform float uStarVis;   // stars fade out as the sky brightens
 uniform float uDepth;     // 0 through the hero, 1 below it: past the hero the sky is always the colourful dusk
+uniform vec4 uMoon;       // x, y (sky cells, y up), radius (0 = not in frame), illuminated fraction
+uniform vec2 uMoonDir;    // screen direction of the sun from the moon: the bright limb faces it
+uniform vec2 uCloud;      // Edmonton's live cloud cover, 0..1: x = low/mid (puffy), y = high (cirrus)
+uniform vec2 uWind;       // Edmonton's live wind, km/h: x across the view, y away from the viewer
 
 float bayer(vec2 a){
   a = floor(mod(a, 4.));
@@ -74,6 +78,40 @@ void main(){
   // patchy, star-cloud texture at a finer grain than the sky's own drift
   float clump = noise(gl_FragCoord.xy * .32) * .55 + noise(gl_FragCoord.xy * .9 + 7.) * .45;
   live += vec3(.46, .48, .70) * skyMap.a * uStarVis * smoothstep(.2, .8, clump) * 1.1;
+
+  // the Moon, where and how full it really is: terminator from the lit fraction, faint maria, a glow at night
+  vec2 mp = (gl_FragCoord.xy - uMoon.xy) / max(uMoon.z, 1.);
+  float md = length(mp);
+  float onMoon = step(.5, uMoon.z) * (1. - step(1., md));
+  float mu = dot(mp, uMoonDir), mv = dot(mp, vec2(-uMoonDir.y, uMoonDir.x));
+  float lit = onMoon * step((1. - 2. * uMoon.w) * sqrt(max(0., 1. - mv * mv)), mu);
+  vec3 moonCol = vec3(.96, .94, .88) * (.82 + .18 * noise(mp * 2.6 + 3.));
+  live += vec3(.20, .21, .30) * exp(-md * md * .08) * step(.5, uMoon.z) * uMoon.w * uStarVis;
+  live = mix(live, moonCol, lit * mix(.75, 1., uStarVis));     // by day the moon is a pale ghost in the blue
+  live = mix(live, live * .8, (onMoon - lit) * uStarVis);       // the unlit side blocks the stars behind it
+
+  // clouds on a flat layer in perspective: large overhead, thinning to slivers at the horizon, drifting east
+  float hgt = .72 - uv.y;
+  vec2 drift = uWind * uTime * .0006;
+  vec2 cp = vec2((uv.x - .5) * aspect, 1.) / max(hgt, .06) * .38 + drift;
+  float cn = noise(cp) * .5 + noise(cp * 2.1 + 5.) * .28 + noise(cp * 4.3 + 9.) * .14 + noise(cp * 8.7) * .08;
+  float th = mix(.66, .34, uCloud.x);
+  float cloud = smoothstep(th, th + .14, cn) * smoothstep(.06, .22, hgt) * step(.01, uCloud.x);
+  vec3 dayCloud = mix(vec3(.93, .94, .97), uHorizon * .7 + .2, smoothstep(th + .08, th + .4, cn) * .7);
+  // low sun: violet-grey bodies, edges and the sun's side of the sky lit coral, the way sunset cumulus actually reads
+  float rim = 1. - smoothstep(th, th + .22, cn);
+  vec3 duskBody = mix(uZenith, uHorizon, .6) * .95 + vec3(.06, .04, .07);
+  vec3 duskCloud = mix(duskBody, uGlow * 1.25 + vec3(.05), clamp(.25 + glow * .5 + rim * .4, 0., 1.));
+  dayCloud = mix(dayCloud, duskCloud, smoothstep(.4, .85, uGlowAmt));
+  // at night Edmonton's streetlights light the cloud deck from below: a warm grey, the way it really looks
+  vec3 nightCloud = vec3(.17, .14, .17) + vec3(.04, .02, 0.) * smoothstep(.2, .7, uv.y);
+  // cirrus: thin, translucent streaks stretched along the high-altitude flow
+  vec2 hp = vec2((uv.x - .5) * aspect, 1.) / max(hgt, .06) * .22 + drift * 1.6;
+  float hn = noise(hp * vec2(.6, 5.)) * .6 + noise(hp * vec2(1.4, 11.) + 3.) * .4;
+  float wth = mix(.72, .38, uCloud.y);
+  float wisp = smoothstep(wth, wth + .25, hn) * smoothstep(.06, .3, hgt) * step(.01, uCloud.y) * .6;
+  cloud = max(cloud, wisp);
+  live = mix(live, mix(dayCloud, nightCloud, uStarVis), cloud);
   // deeper in the page (section bands, the closing rise at contact) the sky is always the signature dusk
   vec3 dusk = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
   dusk = mix(dusk, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
@@ -108,7 +146,7 @@ void main(){
   vec2 cell = floor(gl_FragCoord.xy);
   // stars live only in open sky; they would read as stray punctuation inside text runs
   float sv = skyMap.r;
-  float star = sv * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
+  float star = sv * step(uv.y, .65) * (1. - smoothstep(0., .3, sink)) * (1. - cloud) * (1. - onMoon);
   // scintillation: each star flickers at its own rate, two out-of-step sines so it never reads as a metronome
   float ph = hash(cell + 3.) * 6.28, rate = 1.2 + hash(cell + 7.) * 2.4;
   star *= .55 + .45 * (.5 + .25 * sin(uTime * rate + ph) + .25 * sin(uTime * rate * 2.7 + ph * 1.7));
@@ -178,6 +216,16 @@ export default function DitherSky() {
       gl.uniform1f(light[4], l.glowX);
       gl.uniform1f(light[5], l.stars);
     };
+    const uMoon = u('uMoon'), uMoonDir = u('uMoonDir'), uCloud = u('uCloud');
+    const setMoon = () => {
+      const m = moonView(currentMoon(), currentSun(), canvas.width, canvas.height);
+      gl.uniform4f(uMoon, m ? m.x : 0, m ? m.y : 0, m ? m.r : 0, m ? m.k : 0);
+      gl.uniform2f(uMoonDir, m ? m.dir[0] : 1, m ? m.dir[1] : 0);
+    };
+    const uWind = u('uWind');
+    gl.uniform2f(uCloud, 0, 0);
+    gl.uniform2f(uWind, 0, 0);
+    weather().then(w => { gl.uniform2f(uCloud, w.puffy, w.wispy); gl.uniform2f(uWind, w.wind[0], w.wind[1]); if (reduced) onStatic(); });
     const uploadStars = () => {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE_ALPHA, canvas.width, canvas.height, 0, gl.LUMINANCE_ALPHA, gl.UNSIGNED_BYTE, starField(canvas.width, canvas.height));
     };
@@ -199,6 +247,7 @@ export default function DitherSky() {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       uploadStars();
+      setMoon();
     };
 
     // descend out of the sky after the hero, rise back into it at the contact section
@@ -261,7 +310,7 @@ export default function DitherSky() {
     };
 
     const onResize = () => { resize(); onStatic(); };
-    const skyTurn = setInterval(() => { uploadStars(); setLight(); if (reduced) onStatic(); }, 60000);
+    const skyTurn = setInterval(() => { uploadStars(); setLight(); setMoon(); if (reduced) onStatic(); }, 60000);
 
     breaks = [...document.querySelectorAll('[data-sky-break]')].slice(0, 4);
     resize();

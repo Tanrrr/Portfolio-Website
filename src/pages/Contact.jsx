@@ -96,7 +96,7 @@ export default function Contact() {
 
       <footer className="rule mt-28 flex flex-wrap justify-between gap-4 pt-6 md:mt-40">
         <p className="text-[15px] font-light text-dim">© {new Date().getFullYear()} Tanner Bronson</p>
-        <p className="text-[15px] font-light text-dim">Sun and stars placed live for 53.55° N, facing 12.5°, dithered through a 4×4 Bayer matrix</p>
+        <p className="text-[15px] font-light text-dim">Sun, moon, stars and Edmonton's weather placed live for 53.55° N, facing 12.5°, dithered through a 4×4 Bayer matrix</p>
       </footer>
     </section>
   );
