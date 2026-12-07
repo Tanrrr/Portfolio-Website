@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { starField } from './skyStars';
 
 // One full-screen fragment shader: a dusk sky quantized through a 4x4 Bayer matrix.
 // Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
@@ -18,6 +19,7 @@ uniform vec4 uBands;   // viewport y (0 top..1 bottom) of up to four section bre
 uniform float uVh;     // viewport height in css px, so band width is set in px
 uniform vec3 uTint;    // hovered project's sky hue
 uniform float uTintAmt;
+uniform sampler2D uStars; // real stars over Edmonton, one byte per sky cell (row 0 = top)
 
 float bayer(vec2 a){
   a = floor(mod(a, 4.));
@@ -83,8 +85,9 @@ void main(){
 
   vec2 cell = floor(gl_FragCoord.xy);
   // stars live only in open sky; they would read as stray punctuation inside text runs
-  float star = step(.997, hash(cell)) * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
-  star *= .6 + .4 * sin(uTime * 1.3 + hash(cell + 3.) * 6.28);
+  float sv = texture2D(uStars, vec2(gl_FragCoord.x / uRes.x, 1. - gl_FragCoord.y / uRes.y)).r;
+  float star = sv * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
+  star *= .75 + .25 * sin(uTime * 1.3 + hash(cell + 3.) * 6.28);
   q = mix(q, vec3(1.), clamp(star, 0., 1.));
 
   gl_FragColor = vec4(q, 1.);
@@ -133,6 +136,17 @@ export default function DitherSky() {
     const uRes = u('uRes'), uMouse = u('uMouse'), uTime = u('uTime'), uScroll = u('uScroll'), uLens = u('uLens');
     const uBands = u('uBands'), uVh = u('uVh'), uTint = u('uTint'), uTintAmt = u('uTintAmt');
 
+    // star map lives in a luminance texture sized to the sky canvas; rebuilt on resize and once a minute as the sky turns
+    const starTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, starTex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) {
+      gl.texParameteri(gl.TEXTURE_2D, k, v);
+    }
+    const uploadStars = () => {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, canvas.width, canvas.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, starField(canvas.width, canvas.height));
+    };
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = { x: 0.74, y: 0.4 };
     const mouse = { ...target };
@@ -149,6 +163,7 @@ export default function DitherSky() {
       canvas.height = Math.ceil(window.innerHeight / PIXEL);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(uRes, canvas.width, canvas.height);
+      uploadStars();
     };
 
     const draw = now => {
@@ -200,6 +215,7 @@ export default function DitherSky() {
     };
 
     const onResize = () => { resize(); onStatic(); };
+    const skyTurn = setInterval(() => { uploadStars(); if (reduced) onStatic(); }, 60000);
 
     breaks = [...document.querySelectorAll('[data-sky-break]')].slice(0, 4);
     resize();
@@ -216,6 +232,7 @@ export default function DitherSky() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearInterval(skyTurn);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('sky:tint', onTint);
       window.removeEventListener('scroll', onStatic);

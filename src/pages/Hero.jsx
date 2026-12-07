@@ -36,7 +36,7 @@ export default function Hero() {
         </a>
       </div>
 
-      <p className="mt-10 font-mono text-[13px] tabular-nums text-dim">Edmonton, AB · 53.55° N 113.49° W</p>
+      <p className="mt-10 font-mono text-[13px] tabular-nums text-dim">Edmonton, AB · 53.55° N 113.49° W <span className="whitespace-nowrap">· sky facing 12.5° NNE</span></p>
     </section>
   );
 }
