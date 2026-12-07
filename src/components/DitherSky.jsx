@@ -14,6 +14,10 @@ uniform vec2 uMouse;
 uniform float uTime;
 uniform float uScroll;
 uniform float uLens;
+uniform vec4 uBands;   // viewport y (0 top..1 bottom) of up to four section breaks; off-screen when unused
+uniform float uVh;     // viewport height in css px, so band width is set in px
+uniform vec3 uTint;    // hovered project's sky hue
+uniform float uTintAmt;
 
 float bayer(vec2 a){
   a = floor(mod(a, 4.));
@@ -55,9 +59,16 @@ void main(){
 
   // scrolling sinks the camera: the sky drains toward night so reading text sits on dark
   float sink = smoothstep(0., 1., uScroll);
+  // section breaks: in the empty gap between sections the sky rises back in a soft band,
+  // so the descent reads as layers you pass through rather than one wall of dark
+  vec4 dy = (vec4(uv.y) - uBands) * uVh / 70.;
+  float band = max(max(exp(-dy.x * dy.x), exp(-dy.y * dy.y)), max(exp(-dy.z * dy.z), exp(-dy.w * dy.w)));
+  float local = sink * (1. - band * .8);
   // keep a faint indigo/pink dither alive behind reading text instead of flat black
   vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + pink * .07 * smoothstep(.55, 1., uv.x + f * .3);
-  col = mix(col, deep, sink);
+  // a hovered project tints the deep sky toward its hue
+  deep = mix(deep, mix(deep, uTint, .45 + f * .35), uTintAmt * .6);
+  col = mix(col, deep, local);
 
   // the lens: under the cursor the dither cells shear sideways and the field lifts toward bone,
   // so the warp reads at cell scale rather than as a soft colour shift
@@ -67,7 +78,7 @@ void main(){
 
   float thr = (bayer(shear) + .5) / 16.;
   // 4 colour levels in open sky; more levels behind reading text so the dither stays visible but quiet
-  float levels = mix(4., 14., sink);
+  float levels = mix(4., 14., local);
   vec3 q = floor(col * levels + thr) / levels;
 
   vec2 cell = floor(gl_FragCoord.xy);
@@ -120,12 +131,15 @@ export default function DitherSky() {
 
     const u = name => gl.getUniformLocation(program, name);
     const uRes = u('uRes'), uMouse = u('uMouse'), uTime = u('uTime'), uScroll = u('uScroll'), uLens = u('uLens');
+    const uBands = u('uBands'), uVh = u('uVh'), uTint = u('uTint'), uTintAmt = u('uTintAmt');
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const target = { x: 0.74, y: 0.4 };
     const mouse = { ...target };
     let lensOn = 0; // the lens appears only once a real pointer has moved (touch and keyboard users never get a resting bloom)
     let lens = 0;
+    const tint = { color: [0, 0, 0], target: 0, amt: 0 };
+    let breaks = [];
     let raf = 0;
     let last = 0;
     const start = performance.now();
@@ -147,6 +161,13 @@ export default function DitherSky() {
       // the closing rise stops a third short so the contact form stays readable
       const scroll = Math.min(fromTop, Math.max(fromBottom, 0.35));
       lens += (lensOn - lens) * 0.06;
+      tint.amt = reduced ? tint.target : tint.amt + (tint.target - tint.amt) * 0.08;
+      const ys = breaks.map(el => el.getBoundingClientRect().top / vh);
+      while (ys.length < 4) ys.push(-9);
+      gl.uniform4f(uBands, ys[0], ys[1], ys[2], ys[3]);
+      gl.uniform1f(uVh, vh);
+      gl.uniform3f(uTint, tint.color[0], tint.color[1], tint.color[2]);
+      gl.uniform1f(uTintAmt, tint.amt);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
       gl.uniform1f(uLens, lens);
       gl.uniform1f(uTime, reduced ? 0 : (now - start) / 1000);
@@ -167,6 +188,12 @@ export default function DitherSky() {
       if (e.pointerType === "mouse") lensOn = 1;
     };
     const onStatic = () => draw(performance.now());
+    // project rows announce their hue with a 'sky:tint' event; null detail clears it
+    const onTint = e => {
+      if (e.detail) tint.color = e.detail;
+      tint.target = e.detail ? 1 : 0;
+      if (reduced) onStatic();
+    };
     const onVisibility = () => {
       cancelAnimationFrame(raf);
       if (!document.hidden && !reduced) raf = requestAnimationFrame(loop);
@@ -174,8 +201,10 @@ export default function DitherSky() {
 
     const onResize = () => { resize(); onStatic(); };
 
+    breaks = [...document.querySelectorAll('[data-sky-break]')].slice(0, 4);
     resize();
     draw(start);
+    window.addEventListener('sky:tint', onTint);
     window.addEventListener('resize', onResize);
     if (reduced) {
       window.addEventListener('scroll', onStatic, { passive: true });
@@ -188,6 +217,7 @@ export default function DitherSky() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('sky:tint', onTint);
       window.removeEventListener('scroll', onStatic);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVisibility);

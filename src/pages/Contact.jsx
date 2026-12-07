@@ -64,7 +64,7 @@ function MessageForm() {
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-5 pb-10 pt-28 md:px-10 md:pt-32">
+    <section id="contact" data-sky-break className="px-5 pb-10 pt-28 md:px-10 md:pt-32">
       <div className="grid gap-14 md:grid-cols-12">
         <div className="md:col-span-6">
           <h2 className="text-[64px] font-extrabold leading-[.9] tracking-[-0.04em] md:text-[96px]">Say hi.</h2>

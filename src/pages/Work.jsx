@@ -1,39 +1,58 @@
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { PROJECTS } from '../data/projects';
+import iceiqShot from '../images/projects/iceiq-overview.webp';
 
 const featured = PROJECTS.find(p => p.featured);
 const rest = PROJECTS.filter(p => !p.featured);
 
 function Featured() {
   return (
-    <article id="iceiq" className="grid gap-10 lg:grid-cols-12">
+    <article id="iceiq" className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
       <div className="lg:col-span-7">
         <h3 className="text-[64px] font-extrabold leading-[.9] tracking-[-0.04em] md:text-[96px]">
           {featured.title}
         </h3>
         <p className="mt-4 text-[22px] font-extralight text-signal md:text-[26px]">{featured.tagline}</p>
-        <p className="mt-6 max-w-[62ch] text-[17px] leading-[1.65] text-bone/85">{featured.description}</p>
-        <a href={featured.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
-          Open IceIQ <FiArrowUpRight aria-hidden="true" />
-        </a>
       </div>
+      <p className="text-[40px] font-extralight leading-[1.1] tracking-[-0.02em] md:text-[52px] lg:col-span-5 lg:pt-3">
+        <span className="font-bold">{featured.metrics[0].value}</span> active users.{' '}
+        <span className="font-bold">{featured.metrics[1].value}</span> a month to run.
+      </p>
 
-      <div className="lg:col-span-5 lg:pt-4">
-        <p className="text-[40px] font-extralight leading-[1.1] tracking-[-0.02em] md:text-[52px]">
-          <span className="font-bold">{featured.metrics[0].value}</span> active users.{' '}
-          <span className="font-bold">{featured.metrics[1].value}</span> a month to run.
-        </p>
-        <p className="rule mt-8 pt-5 text-[16px] leading-relaxed text-dim">
+      {/* the real app, dissolving into the sky through the same Bayer dither on its bottom and right edges */}
+      <figure className="-mr-5 md:-mr-10 lg:col-span-12">
+        <img
+          src={iceiqShot}
+          alt="IceIQ league overview: your weekly matchup, a week-by-week season strip, league standings, and what moved since last week."
+          width="1440"
+          height="900"
+          loading="lazy"
+          decoding="async"
+          className="w-full max-w-[1280px]"
+        />
+        <figcaption className="mt-3 text-[15px] font-light text-dim">League overview, shown with sample league data.</figcaption>
+      </figure>
+
+      <p className="max-w-[62ch] text-[17px] leading-[1.65] text-bone/85 lg:col-span-7">{featured.description}</p>
+      <div className="lg:col-span-5">
+        <p className="text-[16px] leading-relaxed text-dim">
           Built with {featured.stack.join(', ')}. Critical flows covered by Playwright E2E.
         </p>
+        <a href={featured.live} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-6">
+          Open IceIQ <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </article>
   );
 }
 
+// sky hues a hovered row tints the background toward: teal, pink, indigo (the shader's own palette)
+const SKY_HUES = [[0.30, 0.50, 0.60], [0.88, 0.14, 0.29], [0.23, 0.26, 0.60]];
+const tintSky = hue => window.dispatchEvent(new CustomEvent('sky:tint', { detail: hue }));
+
 const ROW = 'group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8';
 
-function ProjectRow({ project }) {
+function ProjectRow({ project, hue }) {
   const linked = Boolean(project.github);
   const body = (
     <>
@@ -57,7 +76,13 @@ function ProjectRow({ project }) {
   );
 
   return (
-    <li className="rule">
+    <li
+      className="rule"
+      onPointerEnter={() => tintSky(hue)}
+      onPointerLeave={() => tintSky(null)}
+      onFocus={() => tintSky(hue)}
+      onBlur={() => tintSky(null)}
+    >
       {linked ? (
         <a href={project.github} target="_blank" rel="noopener noreferrer" className={ROW}>{body}</a>
       ) : (
@@ -75,7 +100,7 @@ export default function Work() {
       <div className="mt-24 md:mt-32">
         <h3 className="mb-6 text-[28px] font-semibold tracking-tight md:text-[34px]">More things I've built</h3>
         <ul className="border-b border-bone/15">
-          {rest.map(p => <ProjectRow key={p.id} project={p} />)}
+          {rest.map((p, i) => <ProjectRow key={p.id} project={p} hue={SKY_HUES[i % SKY_HUES.length]} />)}
         </ul>
       </div>
     </section>

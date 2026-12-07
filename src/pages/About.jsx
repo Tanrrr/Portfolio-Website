@@ -7,7 +7,7 @@ const SKILLS = [
 
 export default function About() {
   return (
-    <section id="about" className="grid gap-12 px-5 py-28 md:grid-cols-12 md:px-10 md:py-32">
+    <section id="about" data-sky-break className="grid gap-12 px-5 py-28 md:grid-cols-12 md:px-10 md:py-32">
       <div className="md:col-span-7">
         <h2 className="text-[40px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
           I like owning the whole thing, from the queue to the button.
