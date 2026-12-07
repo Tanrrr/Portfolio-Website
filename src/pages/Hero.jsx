@@ -12,9 +12,9 @@ export default function Hero() {
       </h1>
 
       <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between">
-        <div className="max-w-[44rem]">
-          <p className="text-[24px] font-extralight leading-snug md:text-[30px] md:leading-[1.25]">
-            Ships serverless products people actually use. Ex&#8209;Amazon intern, UAlberta CS.
+        <div className="max-w-[50rem]">
+          <p className="text-[24px] font-extralight leading-snug [text-wrap:balance] md:text-[30px] md:leading-[1.25]">
+            I build tools for the things I'm into, and keep them running. <span className="md:block">Ex&#8209;Amazon intern, UAlberta CS.</span>
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={RESUME.href} download={RESUME.filename} className="btn btn-solid">
