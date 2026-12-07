@@ -23,14 +23,14 @@ function Featured() {
       <figure className="lg:col-span-12">
         <img
           src={iceiqShot}
-          alt="IceIQ league overview: your weekly matchup and a week-by-week season strip."
-          width="1440"
-          height="660"
+          alt="IceIQ league overview: this week's matchup result, a head-to-head preview of next week, and a week-by-week season strip."
+          width="1282"
+          height="642"
           loading="lazy"
           decoding="async"
-          className="aspect-[5/4] w-full border border-bone/15 object-cover object-left-top md:aspect-auto shadow-[0_40px_120px_-40px_rgba(0,0,0,.9)]"
+          className="aspect-[9/8] w-full border border-bone/15 object-cover object-left-top md:aspect-auto shadow-[0_40px_120px_-40px_rgba(0,0,0,.9)]"
         />
-        <figcaption className="mt-3 text-[15px] font-light text-dim">League overview, shown with sample league data.</figcaption>
+        <figcaption className="mt-3 text-[15px] font-light text-dim">League overview from a live Yahoo hockey league.</figcaption>
       </figure>
 
       <p className="max-w-[62ch] text-[17px] leading-[1.65] text-bone/85 lg:col-span-7">{featured.description}</p>
