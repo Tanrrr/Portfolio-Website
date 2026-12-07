@@ -1,9 +1,90 @@
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 import { PROJECTS } from '../data/projects';
-import iceiqShot from '../images/projects/iceiq-overview.webp';
 
 const featured = PROJECTS.find(p => p.featured);
 const rest = PROJECTS.filter(p => !p.featured);
+
+// one real week from a live Yahoo league, rebuilt in the site's own type instead of screenshotted
+const WEEK = {
+  label: 'Week 9 · Final',
+  you: { team: 'The Boldyguard', score: '452.7', share: 49.4 },
+  them: { team: 'The PDO Regressors', score: '463.9', share: 50.6 },
+  margin: '−11.2',
+  summary: 'An 11.2-point loss. 5–4 on the season, GG Faulking EZ next.',
+  stats: [
+    { value: 'No. 1', label: 'Power rank', note: 'best three-week average in the league' },
+    { value: '−0.1', label: 'Luck index', note: '5 wins; the scores alone earn 5.1' },
+  ],
+};
+
+const PIPELINE = [
+  { name: 'Yahoo & ESPN', note: 'OAuth-linked leagues, per user' },
+  { name: 'EventBridge', note: 'Daily cron fans out one job per league' },
+  { name: 'SQS → sync Lambda', note: 'Pulls rosters, scores, matchups', dlq: true },
+  { name: 'SQS → compute Lambda', note: 'Power ranks, luck index, recaps', dlq: true },
+  { name: 'DynamoDB', note: 'One table of published analytics' },
+  { name: 'API Gateway + Clerk JWT', note: 'Each user reads only their own leagues', end: true },
+];
+
+function Matchup() {
+  const { you, them } = WEEK;
+  return (
+    <figure className="lg:col-span-7" aria-label={`IceIQ matchup, ${WEEK.label}: ${you.team} ${you.score}, ${them.team} ${them.score}`}>
+      <div className="flex items-baseline justify-between gap-4 text-[16px] font-medium md:text-[19px]">
+        <span>{you.team} <span className="font-light text-dim">(you)</span></span>
+        <span className="text-right">{them.team}</span>
+      </div>
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <span className="text-[56px] font-extrabold leading-[.85] tracking-[-0.045em] text-bone/40 md:text-[104px] xl:text-[128px]">{you.score}</span>
+        <span className="pb-2 text-center">
+          <span className="block text-[13px] font-light text-dim">Margin</span>
+          <span className="font-mono text-[18px] tabular-nums md:text-[24px]">{WEEK.margin}</span>
+        </span>
+        <span className="text-[56px] font-extrabold leading-[.85] tracking-[-0.045em] md:text-[104px] xl:text-[128px]">{them.score}</span>
+      </div>
+      <div className="mt-8 flex h-2 gap-[3px]" aria-hidden="true">
+        <i className="block bg-dim" style={{ width: `${you.share}%` }} />
+        <i className="block flex-1 bg-signal" />
+      </div>
+      <div className="mt-3 flex justify-between font-mono text-[12px] tabular-nums text-dim">
+        <span>{you.share}%</span><span>{WEEK.label}</span><span>{them.share}%</span>
+      </div>
+      <p className="rule mt-7 pt-5 text-[18px] font-light md:text-[20px]">{WEEK.summary}</p>
+      <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+        {WEEK.stats.map(s => (
+          <div key={s.label}>
+            <dt className="text-[14px] font-light text-dim">{s.label}</dt>
+            <dd className="mt-1 text-[36px] font-bold leading-none tracking-[-0.03em]">{s.value}</dd>
+            <dd className="mt-2 text-[15px] font-light text-dim">{s.note}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption className="mt-8 text-[14px] font-light text-dim">One week from a live Yahoo hockey league, as IceIQ reports it.</figcaption>
+    </figure>
+  );
+}
+
+function Pipeline() {
+  return (
+    <div className="lg:col-span-5 lg:pl-6">
+      <p className="mb-6 text-[15px] font-light text-dim">How a day of data moves</p>
+      <ol className="relative pl-[34px] before:absolute before:bottom-[10px] before:left-[5px] before:top-[10px] before:w-px before:bg-bone/25">
+        <i className="pipe-dot" aria-hidden="true" />
+        <i className="pipe-dot" aria-hidden="true" style={{ animationDelay: '-1.33s' }} />
+        <i className="pipe-dot" aria-hidden="true" style={{ animationDelay: '-2.66s' }} />
+        {PIPELINE.map(n => (
+          <li key={n.name} className={`relative ${n.end ? '' : 'pb-7'}`}>
+            <span aria-hidden="true" className={`absolute -left-[34px] top-2 h-[11px] w-[11px] border ${n.end ? 'border-signal bg-signal' : 'border-bone bg-navy'}`} />
+            <span className="block text-[19px] font-semibold md:text-[20px]">{n.name}</span>
+            <span className="mt-0.5 block text-[15px] font-light text-dim">
+              {n.note}{n.dlq && <span className="text-signal"> · dead-letter queue</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 function Featured() {
   return (
@@ -19,19 +100,8 @@ function Featured() {
         <span className="block"><span className="font-bold">{featured.metrics[1].value}</span> a month to run.</span>
       </p>
 
-      {/* the real app, framed as a window into it */}
-      <figure className="lg:col-span-12">
-        <img
-          src={iceiqShot}
-          alt="IceIQ league overview: this week's matchup result, a head-to-head preview of next week, and a week-by-week season strip."
-          width="1282"
-          height="642"
-          loading="lazy"
-          decoding="async"
-          className="aspect-[9/8] w-full border border-bone/15 object-cover object-left-top md:aspect-auto shadow-[0_40px_120px_-40px_rgba(0,0,0,.9)]"
-        />
-        <figcaption className="mt-3 text-[15px] font-light text-dim">League overview from a live Yahoo hockey league.</figcaption>
-      </figure>
+      <Matchup />
+      <Pipeline />
 
       <p className="max-w-[62ch] text-[17px] leading-[1.65] text-bone/85 lg:col-span-7">{featured.description}</p>
       <div className="lg:col-span-5">

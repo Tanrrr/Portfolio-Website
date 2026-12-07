@@ -93,3 +93,12 @@
 @media (min-width: 768px) {
   .hero-word { font-size: min(calc((100vw - 5rem) / 4.25), calc((1600px - 5rem) / 4.25)); }
 }
+
+/* IceIQ pipeline: data dots travelling down the rail */
+.pipe-dot { position: absolute; left: 3px; width: 5px; height: 5px; background: #ff4f72; animation: pipe-fall 4s linear infinite; }
+@keyframes pipe-fall {
+  from { top: 10px; opacity: 0; }
+  10%, 90% { opacity: 1; }
+  to { top: calc(100% - 10px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pipe-dot { display: none; } }
