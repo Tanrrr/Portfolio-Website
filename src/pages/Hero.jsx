@@ -16,6 +16,9 @@ export default function Hero() {
           <p className="text-[24px] font-extralight leading-snug [text-wrap:balance] md:text-[30px] md:leading-[1.25]">
             I build tools for the things I'm into, and keep them running. <span className="md:block">Ex&#8209;Amazon intern, UAlberta CS.</span>
           </p>
+          <p className="mt-5 text-[17px] text-bone/90">
+            Looking for Summer 2027 software engineering internships <span className="whitespace-nowrap text-dim">· B.Sc. 2028</span>
+          </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={RESUME.href} download={RESUME.filename} className="btn btn-solid">
               Resume <FiDownload aria-hidden="true" size={16} />
@@ -36,7 +39,7 @@ export default function Hero() {
         </a>
       </div>
 
-      <p className="mt-10 font-mono text-[13px] tabular-nums text-dim">Edmonton, AB · 53.55° N 113.49° W <span className="whitespace-nowrap">· sky facing 12.5° NNE</span></p>
+      <p className="mt-10 font-mono text-[14px] tabular-nums text-bone/80">Edmonton, AB · 53.55° N 113.49° W <span className="whitespace-nowrap">· sky facing 12.5° NNE</span></p>
     </section>
   );
 }

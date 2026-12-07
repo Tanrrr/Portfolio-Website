@@ -5,6 +5,7 @@ import { starField } from './skyStars';
 // Rendered at 1/PIXEL resolution and upscaled with nearest-neighbour, so the dither stays chunky and cheap.
 const PIXEL = 4;
 const FPS = 30;
+const DEEP_FPS = 10; // once the sky has sunk behind reading text and nothing is moving, it barely changes
 
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 
@@ -168,15 +169,22 @@ export default function DitherSky() {
       uploadStars();
     };
 
-    const draw = now => {
-      mouse.x += (target.x - mouse.x) * 0.08;
-      mouse.y += (target.y - mouse.y) * 0.08;
-      // descend out of the sky after the hero, rise back into it at the contact section
+    // descend out of the sky after the hero, rise back into it at the contact section
+    const scrollAmt = () => {
       const vh = Math.max(window.innerHeight, 1);
       const fromTop = window.scrollY / (vh * 1.1);
       const fromBottom = (document.documentElement.scrollHeight - window.scrollY - vh) / (vh * 0.9);
       // the closing rise stops a third short so the contact form stays readable
-      const scroll = Math.min(fromTop, Math.max(fromBottom, 0.35));
+      return Math.min(fromTop, Math.max(fromBottom, 0.35));
+    };
+    let scrolledAt = 0;
+    const onScroll = () => { scrolledAt = performance.now(); };
+
+    const draw = now => {
+      mouse.x += (target.x - mouse.x) * 0.08;
+      mouse.y += (target.y - mouse.y) * 0.08;
+      const vh = Math.max(window.innerHeight, 1);
+      const scroll = scrollAmt();
       lens += (lensOn - lens) * 0.06;
       tint.amt = reduced ? tint.target : tint.amt + (tint.target - tint.amt) * 0.08;
       const ys = breaks.map(el => el.getBoundingClientRect().top / vh);
@@ -194,7 +202,9 @@ export default function DitherSky() {
 
     const loop = now => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS) return;
+      // full rate while scrolling (section bands track the page) or anywhere near open sky
+      const busy = now - scrolledAt < 400 || Math.abs(tint.target - tint.amt) > 0.01 || scrollAmt() < 0.9;
+      if (now - last < 1000 / (busy ? FPS : DEEP_FPS)) return;
       last = now;
       draw(now);
     };
@@ -228,6 +238,7 @@ export default function DitherSky() {
       window.addEventListener('scroll', onStatic, { passive: true });
     } else {
       window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       document.addEventListener('visibilitychange', onVisibility);
       raf = requestAnimationFrame(loop);
     }
@@ -239,6 +250,7 @@ export default function DitherSky() {
       window.removeEventListener('sky:tint', onTint);
       window.removeEventListener('scroll', onStatic);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
