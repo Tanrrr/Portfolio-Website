@@ -23,6 +23,7 @@ export const PROJECTS = [
     stack: ["Python", "DuckDB", "pandas", "LightGBM", "SciPy", "NHL API"],
     outcome: "Every season of play-by-play since 2010-11 in one local database, with its own xG model and a backtest that replays past seasons to check the projections.",
     github: "https://github.com/Tanrrr/fhprojections",
+    stat: { value: "2,000", label: "season simulations per player" },
   },
   {
     id: "hearth",
@@ -31,8 +32,9 @@ export const PROJECTS = [
     description:
       "A browser control panel that talks to every device in the house directly over the LAN, with no cloud accounts: Rokus, Bluesound speakers, Kasa dimmers, a Govee light, Marantz and Pioneer receivers, and Bond fans and shades, each over its own native protocol. Changes push to the browser live, with presence detection and offline alerts.",
     stack: ["Node.js", "LAN protocols (ECP, BluOS, eISCP, HEOS, UDP)"],
-    outcome: "Seven kinds of devices behind one live dashboard, with zero npm dependencies.",
+    outcome: "Talks to every device directly over the LAN with no cloud accounts, pushing changes live with presence detection and offline alerts.",
     github: "https://github.com/Tanrrr/Hearth",
+    stat: { value: "7", label: "kinds of devices, zero npm dependencies" },
   },
   {
     id: "tanner-server",
@@ -41,8 +43,9 @@ export const PROJECTS = [
     description:
       "A Debian box running a dozen Dockerized services (media, photos, password manager, DNS ad-blocking, game servers) behind Caddy and Tailscale, with uptime monitoring that alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
     stack: ["Debian", "Docker", "Caddy", "Tailscale", "Uptime Kuma", "Glances"],
-    outcome: "A dozen Dockerized services behind Caddy and Tailscale, with uptime alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
+    outcome: "Dockerized behind Caddy and Tailscale, with uptime alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
     github: "https://github.com/Tanrrr/Tanner-Server",
+    stat: { value: "12", label: "self-hosted services" },
   },
   {
     id: "draftnight",

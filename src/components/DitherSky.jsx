@@ -61,13 +61,13 @@ void main(){
   float sink = smoothstep(0., 1., uScroll);
   // section breaks: in the empty gap between sections the sky rises back in a soft band,
   // so the descent reads as layers you pass through rather than one wall of dark
-  vec4 dy = (vec4(uv.y) - uBands) * uVh / 70.;
+  vec4 dy = (vec4(uv.y) - uBands) * uVh / 120.;
   float band = max(max(exp(-dy.x * dy.x), exp(-dy.y * dy.y)), max(exp(-dy.z * dy.z), exp(-dy.w * dy.w)));
   float local = sink * (1. - band * .8);
   // keep a faint indigo/pink dither alive behind reading text instead of flat black
   vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + pink * .07 * smoothstep(.55, 1., uv.x + f * .3);
   // a hovered project tints the deep sky toward its hue
-  deep = mix(deep, mix(deep, uTint, .45 + f * .35), uTintAmt * .6);
+  deep = mix(deep, mix(deep, uTint, .45 + f * .35), uTintAmt * .3);
   col = mix(col, deep, local);
 
   // the lens: under the cursor the dither cells shear sideways and the field lifts toward bone,

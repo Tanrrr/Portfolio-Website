@@ -12,11 +12,11 @@ function Featured() {
         <h3 className="text-[64px] font-extrabold leading-[.9] tracking-[-0.04em] md:text-[96px]">
           {featured.title}
         </h3>
-        <p className="mt-4 text-[22px] font-extralight text-signal md:text-[26px]">{featured.tagline}</p>
+        <p className="mt-4 text-[22px] font-normal text-signal md:text-[26px]">{featured.tagline}</p>
       </div>
       <p className="text-[40px] font-extralight leading-[1.1] tracking-[-0.02em] md:text-[52px] lg:col-span-5 lg:pt-3">
-        <span className="font-bold">{featured.metrics[0].value}</span> active users.{' '}
-        <span className="font-bold">{featured.metrics[1].value}</span> a month to run.
+        <span className="block"><span className="font-bold">{featured.metrics[0].value}</span> active users.</span>
+        <span className="block"><span className="font-bold">{featured.metrics[1].value}</span> a month to run.</span>
       </p>
 
       {/* the real app, framed as a window into it */}
@@ -50,31 +50,42 @@ function Featured() {
 const SKY_HUES = [[0.30, 0.50, 0.60], [0.88, 0.14, 0.29], [0.23, 0.26, 0.60]];
 const tintSky = hue => window.dispatchEvent(new CustomEvent('sky:tint', { detail: hue }));
 
-const ROW = 'group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-8';
+const ROW = 'group grid gap-3 md:grid-cols-12 md:items-baseline md:gap-8';
 
 function ProjectRow({ project, hue }) {
   const linked = Boolean(project.github);
-  const body = (
+  const hover = linked ? 'group-hover:text-signal' : '';
+  const source = <Source linked={linked} />;
+  // projects with a headline stat get the full row; the rest collapse to one line
+  const body = project.stat ? (
     <>
-      <span className={`text-[40px] font-bold leading-none tracking-[-0.03em] transition-colors duration-300 md:col-span-4 md:text-[52px] ${linked ? 'group-hover:text-signal' : ''}`}>
-        {project.title}
+      <span className="md:col-span-4">
+        <span className={`block text-[40px] font-bold leading-none tracking-[-0.03em] transition-colors duration-300 md:text-[52px] ${hover}`}>
+          {project.title}
+        </span>
+        <span className="mt-4 block text-[15px] font-light text-dim">
+          <span className="font-mono text-[22px] font-medium tabular-nums text-bone">{project.stat.value}</span> {project.stat.label}
+        </span>
       </span>
       <span className="md:col-span-6">
         <span className="block text-[19px] font-medium">{project.tagline}</span>
         <span className="mt-2 block max-w-[60ch] text-[16px] leading-relaxed text-bone/75">{project.outcome}</span>
         <span className="mt-3 block text-[14px] text-dim">{project.stack.join(' · ')}</span>
       </span>
-      {linked ? (
-        <span className="inline-flex items-center gap-2 text-[15px] text-dim transition-colors group-hover:text-signal md:col-span-2 md:justify-end">
-          <FiGithub aria-hidden="true" /> Source
-          <FiArrowUpRight aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
-      ) : (
-        <span className="text-[15px] font-light text-dim md:col-span-2 md:text-right">Private repo</span>
-      )}
+      {source}
+    </>
+  ) : (
+    <>
+      <span className={`text-[26px] font-semibold leading-none tracking-[-0.02em] transition-colors duration-300 md:col-span-4 md:text-[30px] ${hover}`}>
+        {project.title}
+      </span>
+      <span className="text-[16px] text-bone/75 md:col-span-6">
+        {project.tagline} <span className="text-dim">· {project.stack.join(' · ')}</span>
+      </span>
+      {source}
     </>
   );
-
+  const pad = project.stat ? 'py-10' : 'py-5';
   return (
     <li
       className="rule"
@@ -84,11 +95,22 @@ function ProjectRow({ project, hue }) {
       onBlur={() => tintSky(null)}
     >
       {linked ? (
-        <a href={project.github} target="_blank" rel="noopener noreferrer" className={ROW}>{body}</a>
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className={`${ROW} ${pad}`}>{body}</a>
       ) : (
-        <div className={ROW}>{body}</div>
+        <div className={`${ROW} ${pad}`}>{body}</div>
       )}
     </li>
+  );
+}
+
+function Source({ linked }) {
+  return linked ? (
+    <span className="inline-flex items-center gap-2 text-[15px] text-dim transition-colors group-hover:text-signal md:col-span-2 md:justify-end">
+      <FiGithub aria-hidden="true" /> Source
+      <FiArrowUpRight aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    </span>
+  ) : (
+    <span className="text-[15px] font-light text-dim md:col-span-2 md:text-right">Private repo</span>
   );
 }
 
