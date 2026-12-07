@@ -189,7 +189,8 @@ export default function Work() {
     <section id="work" className="px-5 py-28 md:px-10 md:py-32">
       <h2 className="sr-only">Work</h2>
       <Featured />
-      <div className="mt-24 md:mt-32">
+      {/* chapter break: the sky surfaces between the flagship and the rest of the work */}
+      <div data-sky-break className="pt-32 md:pt-44">
         <h3 className="mb-6 text-[28px] font-semibold tracking-tight md:text-[34px]">More things I've built</h3>
         <ul className="border-b border-bone/15">
           {rest.map((p, i) => <ProjectRow key={p.id} project={p} hue={SKY_HUES[i % SKY_HUES.length]} />)}

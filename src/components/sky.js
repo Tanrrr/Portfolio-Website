@@ -61,10 +61,13 @@ export function galactic(ra, dec) {
   return { l: (l + 720) % 360, b: b / rad };
 }
 
-// Milky Way glow: a narrow core along the galactic plane plus a wide halo, brightest toward the galactic centre
+// Milky Way glow: a band along the galactic plane, brightest toward the galactic centre, split by the
+// Great Rift (the dust lane running from Cygnus, l≈80°, down through Aquila toward the centre, just north of the plane)
 export function milkyWay(l, b) {
-  const core = Math.exp(-((b / 9) ** 2)), halo = 0.25 * Math.exp(-((b / 22) ** 2));
-  return Math.min(1, (core + halo) * (0.45 + 0.275 * (1 + Math.cos(l * rad))));
+  const band = Math.exp(-((b / 6) ** 2)) * (0.4 + 0.3 * (1 + Math.cos(l * rad)));
+  const u = (l + 5) % 360; // rift spans l ≈ -5..85, faded in over 15° at each end
+  const rift = Math.max(0, Math.min(1, u / 15, (90 - u) / 15)) * Math.exp(-(((b - 1.5) / 2.2) ** 2));
+  return Math.min(1, band * (1 - 0.75 * rift));
 }
 
 // Two bytes per sky cell (row 0 = top), the size of the sky canvas: [star brightness, Milky Way glow].

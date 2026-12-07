@@ -1,8 +1,9 @@
+// only what the projects and the Amazon work on this page back up
 const SKILLS = [
-  { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C', 'C#', 'C++', 'SQL'] },
-  { category: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Selenium'] },
-  { category: 'Cloud & data', items: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'SQS', 'Supabase', 'DuckDB', 'MySQL', 'SQLite', 'Firebase'] },
-  { category: 'Data & tools', items: ['pandas', 'LightGBM', 'Playwright', 'Docker', 'Linux', 'Git', 'Figma'] },
+  { category: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'] },
+  { category: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'FastAPI'] },
+  { category: 'Cloud & data', items: ['AWS (Lambda, API Gateway, SQS, EventBridge, DynamoDB, CloudWatch)', 'Supabase', 'DuckDB'] },
+  { category: 'Tools', items: ['Docker', 'Playwright', 'pandas', 'LightGBM', 'Linux', 'Git'] },
 ];
 
 export default function About() {

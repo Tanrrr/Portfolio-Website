@@ -71,7 +71,9 @@ void main(){
   live = mix(live, uGlow, clamp(glow * (.6 + f * .9), 0., 1.) * uGlowAmt);
   // the Milky Way, where it really is tonight: a cool, clumpy haze that fades with daylight like the stars
   vec4 skyMap = texture2D(uStars, vec2(gl_FragCoord.x / uRes.x, 1. - gl_FragCoord.y / uRes.y));
-  live += vec3(.46, .48, .70) * skyMap.a * uStarVis * (.4 + f * 1.1);
+  // patchy, star-cloud texture at a finer grain than the sky's own drift
+  float clump = noise(gl_FragCoord.xy * .32) * .55 + noise(gl_FragCoord.xy * .9 + 7.) * .45;
+  live += vec3(.46, .48, .70) * skyMap.a * uStarVis * smoothstep(.2, .8, clump) * 1.1;
   // deeper in the page (section bands, the closing rise at contact) the sky is always the signature dusk
   vec3 dusk = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
   dusk = mix(dusk, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
