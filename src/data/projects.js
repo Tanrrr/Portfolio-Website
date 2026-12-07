@@ -22,6 +22,7 @@ export const PROJECTS = [
       "Every NHL event, shot, shift, player-game and goalie-game since 2010-11, pulled from the public NHL API into DuckDB alongside MoneyPuck's shot data. On top of it sit an out-of-sample expected-goals model, a stat stability study, and rest-of-season projections simulated 2,000 times over each player's real remaining schedule.",
     stack: ["Python", "DuckDB", "pandas", "LightGBM", "SciPy", "NHL API"],
     outcome: "Every season of play-by-play since 2010-11 in one local database, with its own xG model and a backtest that replays past seasons to check the projections.",
+    github: "https://github.com/Tanrrr/fhprojections",
   },
   {
     id: "hearth",
@@ -31,6 +32,7 @@ export const PROJECTS = [
       "A browser control panel that talks to every device in the house directly over the LAN, with no cloud accounts: Rokus, Bluesound speakers, Kasa dimmers, a Govee light, Marantz and Pioneer receivers, and Bond fans and shades, each over its own native protocol. Changes push to the browser live, with presence detection and offline alerts.",
     stack: ["Node.js", "LAN protocols (ECP, BluOS, eISCP, HEOS, UDP)"],
     outcome: "Seven kinds of devices behind one live dashboard, with zero npm dependencies.",
+    github: "https://github.com/Tanrrr/Hearth",
   },
   {
     id: "tanner-server",
@@ -40,6 +42,7 @@ export const PROJECTS = [
       "A Debian box running a dozen Dockerized services (media, photos, password manager, DNS ad-blocking, game servers) behind Caddy and Tailscale, with uptime monitoring that alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
     stack: ["Debian", "Docker", "Caddy", "Tailscale", "Uptime Kuma", "Glances"],
     outcome: "A dozen Dockerized services behind Caddy and Tailscale, with uptime alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
+    github: "https://github.com/Tanrrr/Tanner-Server",
   },
   {
     id: "draftnight",
