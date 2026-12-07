@@ -1,41 +1,32 @@
-import GlassCard from '../components/GlassCard';
-
 const SKILLS = [
-  { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C', 'C#', 'C++'] },
-  { category: 'Frameworks', items: ['React', 'Node.js', 'Next.js', 'Selenium', 'REST API'] },
-  { category: 'Databases & Tools', items: ['MySQL', 'SQLite3', 'Git', 'AWS', 'Firebase', 'Figma'] },
+  { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C', 'C#', 'C++', 'SQL'] },
+  { category: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Selenium'] },
+  { category: 'Cloud & data', items: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'SQS', 'Supabase', 'DuckDB', 'MySQL', 'SQLite', 'Firebase'] },
+  { category: 'Data & tools', items: ['pandas', 'LightGBM', 'Playwright', 'Docker', 'Linux', 'Git', 'Figma'] },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="px-6 py-24 max-w-4xl mx-auto">
-      <h2 className="heading-accent text-3xl md:text-4xl font-bold mb-10">About</h2>
-
-      <GlassCard style={{ padding: '36px 40px' }} className="mb-6">
-        <p className="text-fg-muted leading-relaxed mb-4">
-          I'm a Computer Science student at the University of Alberta and a
-          software engineer who likes building things end-to-end — from
-          serverless cloud backends to the frontends that sit on top of them.
-          My recent work spans AWS-based SaaS platforms, internal tooling at
-          Amazon, and full-stack apps with real users.
+    <section id="about" className="grid gap-12 px-5 py-28 md:grid-cols-12 md:px-10 md:py-32">
+      <div className="md:col-span-7">
+        <h2 className="text-[40px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
+          I like owning the whole thing, from the queue to the button.
+        </h2>
+        <p className="mt-8 max-w-[62ch] text-[19px] leading-[1.65] text-bone/85">
+          I'm a Computer Science student at the University of Alberta (B.Sc., expected 2028) and a
+          software engineer who builds end to end: serverless backends on AWS, the frontends on top of
+          them, and the tests that keep both honest. Most of my projects started as tools for
+          my fantasy leagues; the rest scratch an itch at home.
         </p>
-        <p className="text-fg-muted leading-relaxed">
-          University of Alberta — B.Sc. Computer Science, expected 2028.
-        </p>
-      </GlassCard>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {SKILLS.map(({ category, items }) => (
-          <GlassCard key={category} style={{ padding: '24px 28px' }}>
-            <h3 className="text-accent text-xs font-bold uppercase tracking-wider mb-4">
-              {category}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {items.map(item => <span key={item} className="tag">{item}</span>)}
-            </div>
-          </GlassCard>
-        ))}
       </div>
+      <dl className="md:col-span-5 md:pt-4">
+        {SKILLS.map(({ category, items }) => (
+          <div key={category} className="rule grid grid-cols-[9rem_1fr] gap-4 py-5">
+            <dt className="text-[16px] text-dim">{category}</dt>
+            <dd className="text-[17px] leading-relaxed">{items.join(', ')}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

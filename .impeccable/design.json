@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Tanner Bronson",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Pink",
+        "canonical": "oklch(68.2% 0.211 13.3)",
+        "tonalRamp": [
+          "#210004",
+          "#4b0014",
+          "#780b2a",
+          "#aa173f",
+          "#dd2b58",
+          "#ff5f7b",
+          "#fea9b1",
+          "#fee8ea"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(95.2% 0.012 91.5)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#26241d",
+          "#424038",
+          "#605d56",
+          "#807d75",
+          "#a19e96",
+          "#c7c4bb",
+          "#f1eee5"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim Lavender",
+        "canonical": "oklch(79.1% 0.032 287.6)",
+        "tonalRamp": [
+          "#0b0918",
+          "#232233",
+          "#3e3d50",
+          "#5c5b6f",
+          "#7c7b90",
+          "#9d9cb2",
+          "#c2c1d9",
+          "#edecff"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(14.9% 0.019 278.7)",
+        "tonalRamp": [
+          "#090a13",
+          "#22232e",
+          "#3d3f4a",
+          "#5b5d69",
+          "#7a7c89",
+          "#9b9dab",
+          "#c1c3d1",
+          "#ebedfc"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Zenith Navy",
+        "canonical": "oklch(21.9% 0.054 276.3)",
+        "tonalRamp": [
+          "#070721",
+          "#1d213e",
+          "#383d5c",
+          "#555b7d",
+          "#747b9e",
+          "#959cc1",
+          "#bac2e8",
+          "#eaeeff"
+        ]
+      },
+      "indigo": {
+        "role": "neutral",
+        "displayName": "Dusk Indigo",
+        "canonical": "oklch(42.6% 0.139 274.4)",
+        "tonalRamp": [
+          "#060034",
+          "#171065",
+          "#2d3387",
+          "#4853ab",
+          "#6574cf",
+          "#8596f4",
+          "#b3c1fb",
+          "#eaeefe"
+        ]
+      },
+      "sky-teal": {
+        "role": "sky",
+        "displayName": "Horizon Teal (sky only)",
+        "canonical": "oklch(57.4% 0.067 230.8)",
+        "tonalRamp": [
+          "#000e19",
+          "#002838",
+          "#0e465c",
+          "#31647d",
+          "#52859e",
+          "#73a7c1",
+          "#98cde8",
+          "#dcf3ff"
+        ]
+      },
+      "sky-pink": {
+        "role": "sky",
+        "displayName": "Dusk Bloom Pink (sky only)",
+        "canonical": "oklch(58.8% 0.217 17.5)",
+        "tonalRamp": [
+          "#220002",
+          "#4a0110",
+          "#7a0622",
+          "#ad1035",
+          "#e1254b",
+          "#fb6573",
+          "#fbabae",
+          "#ffe8e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero surname only, uppercase, sized to span the padded frame up to the 1600px container."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section names: flagship project, employer, contact close. 64px below md."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Sentence-length section headlines and index project names. 40px below md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-section heads within a section. 28px below md."
+      },
+      "pitch": {
+        "displayName": "Pitch",
+        "purpose": "Weight 200 voice: hero pitch, taglines and role lines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose at 17 to 19px, capped at 62ch, bone at 85%."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Weight 300: navigation, wordmark, contact lead and footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "JetBrains Mono with tabular figures: coordinates, dates and metric values only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Color and underline transitions on buttons and links, 200ms."
+      },
+      {
+        "name": "nav-backing",
+        "value": "300ms color transition",
+        "purpose": "Nav switches from transparent to solid night after 60% of the viewport is scrolled."
+      },
+      {
+        "name": "arrow-nudge",
+        "value": "translate(2px, -2px) over 300ms",
+        "purpose": "Outbound arrow icons nudge up and right on row and link hover."
+      },
+      {
+        "name": "sky-drift",
+        "value": "30fps, noise time scale 0.025",
+        "purpose": "Slow drift of the dither sky; paused when hidden, one static frame under reduced motion."
+      },
+      {
+        "name": "sky-descent",
+        "value": "sink over 1.1 viewports from top; rise over 0.9 viewports to bottom, floored at 0.35",
+        "purpose": "Scroll drains the sky toward night behind reading text and lifts it partially at the contact close."
+      },
+      {
+        "name": "cursor-lens",
+        "value": "pointer lerp 0.08, lens fade 0.06",
+        "purpose": "Mouse-only lens that shears dither cells and lifts toward bone; fades out as the sky sinks."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action (Resume, Open IceIQ, Send message): bone fill that turns signal on hover.",
+      "html": "<a class=\"ds-btn ds-btn-solid\" href=\"#\">Resume <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; border: 1px solid #f2efe6; border-radius: 0; transition: background-color .2s cubic-bezier(.16,1,.3,1), color .2s cubic-bezier(.16,1,.3,1), border-color .2s; } .ds-btn-solid { background: #f2efe6; color: #090a13; } .ds-btn-solid:hover { background: #ff4f72; border-color: #ff4f72; color: #090a13; } .ds-btn:focus-visible { outline: 2px solid #ff4f72; outline-offset: 4px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a solid button: bone outline that turns signal on hover.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Contact</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; background: transparent; color: #f2efe6; border: 1px solid #f2efe6; border-radius: 0; transition: color .2s cubic-bezier(.16,1,.3,1), border-color .2s; } .ds-btn-ghost:hover { border-color: #ff4f72; color: #ff4f72; } .ds-btn-ghost:focus-visible { outline: 2px solid #ff4f72; outline-offset: 4px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Contact form field: label above, single bone underline that turns signal on focus.",
+      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Your email</span><input class=\"ds-field\" type=\"email\" /></label>",
+      "css": ".ds-field-wrap { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #090a13; padding: 16px; } .ds-field-label { font-size: 15px; font-weight: 500; color: #f2efe6; } .ds-field { display: block; width: 100%; background: transparent; padding: 12px 0; font: inherit; font-size: 18px; color: #f2efe6; caret-color: #ff4f72; border: 0; border-bottom: 1px solid rgba(242,239,230,.55); border-radius: 0; outline: none; transition: border-color .2s; } .ds-field:focus { border-bottom-color: #ff4f72; }"
+    },
+    {
+      "name": "Underlined Link",
+      "kind": "custom",
+      "refersTo": "link-line",
+      "description": "Inline and contact links: bone with a low-alpha underline, both turn signal on hover.",
+      "html": "<a class=\"ds-link-line\" href=\"#\">GitHub <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"/><polyline points=\"7 7 17 7 17 17\"/></svg></a>",
+      "css": ".ds-link-line { display: inline-flex; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; color: #f2efe6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: rgba(242,239,230,.35); transition: color .2s cubic-bezier(.16,1,.3,1), text-decoration-color .2s cubic-bezier(.16,1,.3,1); } .ds-link-line:hover { color: #ff4f72; text-decoration-color: #ff4f72; } .ds-link-line:focus-visible { outline: 2px solid #ff4f72; outline-offset: 4px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Fixed top bar: light wordmark left, light links right, solid night backing after the hero.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Tanner Bronson</a><nav class=\"ds-nav-links\"><a href=\"#\">Work</a><a href=\"#\">Experience</a><a href=\"#\">About</a><a href=\"#\">Contact</a><a class=\"ds-nav-resume\" href=\"#\">Resume</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px; background: #090a13; border-bottom: 1px solid rgba(242,239,230,.1); font-family: 'Bricolage Grotesque', system-ui, sans-serif; } .ds-nav a { text-decoration: none; transition: color .15s; } .ds-nav a:hover { color: #ff4f72; } .ds-nav a:focus-visible { outline: 2px solid #ff4f72; outline-offset: 4px; } .ds-nav-mark { font-size: 17px; font-weight: 300; letter-spacing: -0.025em; color: #f2efe6; } .ds-nav-links { display: flex; align-items: center; gap: 36px; font-size: 16px; font-weight: 300; } .ds-nav-links a { color: rgba(242,239,230,.85); } .ds-nav-links .ds-nav-resume { color: #f2efe6; font-weight: 500; }"
+    },
+    {
+      "name": "Index Row",
+      "kind": "custom",
+      "refersTo": "statement",
+      "description": "A project in the index: rule above, heavy name, tagline and outcome, dim stack, source link; whole row is the link.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-name\">DraftNight</span><span class=\"ds-row-mid\"><span class=\"ds-row-tag\">Draft lottery for a fantasy league</span><span class=\"ds-row-stack\">React · Supabase</span></span><span class=\"ds-row-src\">Source</span></a>",
+      "css": ".ds-row { display: grid; grid-template-columns: 4fr 6fr 2fr; gap: 32px; align-items: baseline; padding: 32px 0; border-top: 1px solid rgba(242,239,230,.16); background: #090a13; color: #f2efe6; text-decoration: none; font-family: 'Bricolage Grotesque', system-ui, sans-serif; } .ds-row-name { font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; transition: color .3s; } .ds-row-tag { display: block; font-size: 19px; font-weight: 500; } .ds-row-stack { display: block; margin-top: 12px; font-size: 14px; color: #b9b8cf; } .ds-row-src { justify-self: end; font-size: 15px; color: #b9b8cf; transition: color .3s; } .ds-row:hover .ds-row-name, .ds-row:hover .ds-row-src { color: #ff4f72; } .ds-row:focus-visible { outline: 2px solid #ff4f72; outline-offset: 4px; }"
+    },
+    {
+      "name": "Dither Sky (static fallback)",
+      "kind": "custom",
+      "refersTo": "sky-pink",
+      "description": "The signature background. Live it is a WebGL Bayer-dither shader; this is its CSS fallback gradient with a mono coordinate line on top.",
+      "html": "<div class=\"ds-sky\"><p class=\"ds-sky-coords\">Edmonton, AB · 53.55° N 113.49° W</p></div>",
+      "css": ".ds-sky { height: 240px; display: flex; align-items: flex-end; padding: 20px; image-rendering: pixelated; background: radial-gradient(ellipse 60% 50% at 78% 30%, rgba(224,36,74,.55), transparent 70%), linear-gradient(180deg, #3a4399 0%, #141733 50%, #090a13 100%); } .ds-sky-coords { margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-variant-numeric: tabular-nums; color: #b9b8cf; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dithered Dusk",
+    "overview": "The page is one sky you move through. A full-screen WebGL fragment shader paints a dusk (teal into indigo, a pink bloom, navy at the top) and quantizes it through a 4x4 Bayer matrix at quarter resolution, upscaled nearest-neighbour so the cells stay visibly chunky. Everything else is type floating directly on those pixels: bone grotesque that runs from a hairline 200 up to an 800 that spans the frame edge to edge. There are no containers between the reader and the sky.\n\nThe sky is also the page's narrative. Scrolling sinks the camera: past the hero the field drains toward night, gains quantization levels so the dither turns quiet, and keeps only a faint indigo and pink shimmer behind reading text. Approaching the contact section it rises back, stopping a third short so the form stays legible. Motion is a slow drift at 30fps; reduced motion renders one static frame that still tracks scroll.\n\nDensity is low and editorial: big headlines, generous section rhythm, 1px bone rules instead of boxes, and one pink signal for whatever is live.",
+    "keyCharacteristics": [
+      "A live 4x4 Bayer-dithered dusk shader is the only background; a CSS gradient stands in when WebGL is unavailable.",
+      "Bone type set directly on the sky; no cards, glass panels, pills or boxed surfaces.",
+      "Extreme weight contrast inside one family: 200 for spoken lines, 800 for names.",
+      "Pink signal is the single accent, reserved for live and interactive states.",
+      "Square corners everywhere; structure comes from 1px low-alpha bone rules."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Pink is the only accent. Nothing interactive or live is colored any other hue; nothing static is colored pink except the featured tagline and the \"now showing\" name.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Is Material Rule",
+        "body": "Sky Teal and Sky Pink belong to the dithered field. They are never borrowed for text, fills or borders; the UI speaks in bone, dim, night and signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Rule",
+        "body": "Mono only for figures, coordinates and dates. Never for headings, labels, navigation or prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Voice Rule",
+        "body": "Weight 200 for the pitch, taglines and role lines; 300 for the nav and wordmark. Names and headlines go heavy (700 to 800); the voice in between stays thin.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lens Stays in the Sky Rule",
+        "body": "The cursor lens (cells shear sideways and lift toward bone under a mouse pointer) fades out as the sky sinks, so it never sits behind reading text. It appears only for a real mouse; touch and keyboard users never get a resting bloom.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Stars in Open Sky Rule",
+        "body": "Sparse twinkling white star pixels live only in the upper open sky and vanish as the camera sinks. They would read as stray punctuation inside text.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set type directly on the sky and divide content with 1px bone rules at low alpha.",
+      "Do keep Signal Pink for live and interactive states; it is the only accent.",
+      "Do use weight 200 for the pitch, taglines and role lines, and 300 for the nav and wordmark.",
+      "Do set figures, coordinates and dates in JetBrains Mono with tabular figures.",
+      "Do keep reading text where the sky has sunk; the lens and stars stay in open sky.",
+      "Do keep every corner square."
+    ],
+    "donts": [
+      "Don't add eyebrow labels above headings or number the sections.",
+      "Don't wrap content in cards, glass panels or rounded pills.",
+      "Don't introduce a second accent color, or use the sky's teal and pink as UI color.",
+      "Don't use mono for anything but figures, coordinates and dates.",
+      "Don't let stars or the cursor lens appear behind reading text.",
+      "Don't add drop shadows; depth belongs to the sky."
+    ]
+  }
+}

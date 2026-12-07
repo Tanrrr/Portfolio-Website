@@ -1,138 +1,103 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { motion } from 'framer-motion';
-import GlassCard from '../components/GlassCard';
-import resumePdf from '../images/resume.pdf';
+import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import { EMAIL, RESUME, SOCIALS } from '../data/site';
 
-const FIELDS = [
-  { id: 'name', label: 'Name', type: 'text' },
-  { id: 'email', label: 'Email', type: 'email' },
-  { id: 'subject', label: 'Subject', type: 'text' },
-];
+const EMAILJS = {
+  publicKey: process.env.REACT_APP_EMAILJS_PUBLIC_KEY,
+  serviceId: process.env.REACT_APP_EMAILJS_SERVICE_ID,
+  templateId: process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
+};
+const FORM_READY = Object.values(EMAILJS).every(Boolean);
+const EMPTY = { name: '', email: '', message: '' };
 
-const SOCIALS = [
-  { href: 'https://github.com/Tanrrr', icon: FaGithub, label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/tanner-bronson-04399b238/', icon: FaLinkedin, label: 'LinkedIn' },
-  { href: 'mailto:tanrrrbronson@gmail.com', icon: FaEnvelope, label: 'tanrrrbronson@gmail.com' },
-];
+function MessageForm() {
+  const [form, setForm] = useState(EMPTY);
+  const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const sending = status.type === 'sending';
 
-export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [status, setStatus] = useState({ type: '', message: '' });
+  const onChange = e => setForm({ ...form, [e.target.name]: e.target.value });
 
-  useEffect(() => {
-    emailjs.init('WqJJg1oSstq-q621m');
-  }, []);
-
-  const handleChange = e => setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const handleSubmit = async e => {
+  const onSubmit = async e => {
     e.preventDefault();
-    setStatus({ type: 'loading', message: 'Sending message...' });
+    setStatus({ type: 'sending', message: '' });
     try {
-      const response = await emailjs.send('service_0jnmt78', 'template_1', {
-        from_name: formData.name,
-        name: formData.name,
-        email: formData.email,
-        subject: formData.subject,
-        message: formData.message,
-      });
-      if (response.status === 200) {
-        setStatus({ type: 'success', message: 'Message sent successfully!' });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        throw new Error('Failed to send message');
-      }
-    } catch (error) {
-      setStatus({ type: 'error', message: `Failed to send: ${error.message || 'Please try again.'}` });
+      await emailjs.send(
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
+        { from_name: form.name.trim(), name: form.name.trim(), email: form.email.trim(), subject: `Portfolio message from ${form.name.trim()}`, message: form.message.trim() },
+        { publicKey: EMAILJS.publicKey },
+      );
+      setForm(EMPTY);
+      setStatus({ type: 'sent', message: "Sent. I'll get back to you soon." });
+    } catch (err) {
+      console.error('Contact form send failed', err);
+      setStatus({ type: 'error', message: `That didn't go through. Try again, or email me directly at ${EMAIL}.` });
     }
   };
 
   return (
-    <section id="contact" className="px-6 py-24 max-w-4xl mx-auto">
-      <h2 className="heading-accent text-3xl md:text-4xl font-bold mb-10">Get in Touch</h2>
+    <form onSubmit={onSubmit} className="flex flex-col gap-6" noValidate={false}>
+      <label className="block">
+        <span className="text-[15px] font-medium text-bone">Your name</span>
+        <input className="field" name="name" autoComplete="name" required maxLength={100} value={form.name} onChange={onChange} />
+      </label>
+      <label className="block">
+        <span className="text-[15px] font-medium text-bone">Your email</span>
+        <input className="field" type="email" name="email" autoComplete="email" required maxLength={200} value={form.email} onChange={onChange} />
+      </label>
+      <label className="block">
+        <span className="text-[15px] font-medium text-bone">Message</span>
+        <textarea className="field resize-y" name="message" rows={4} required maxLength={5000} value={form.message} onChange={onChange} />
+      </label>
+      <div className="flex flex-wrap items-center gap-5">
+        <button type="submit" disabled={sending} className="btn btn-solid disabled:cursor-wait disabled:opacity-60">
+          {sending ? 'Sending…' : 'Send message'}
+        </button>
+        <p role="status" aria-live="polite" className={`text-[16px] ${status.type === 'error' ? 'text-signal' : 'text-bone/85'}`}>
+          {status.message}
+        </p>
+      </div>
+    </form>
+  );
+}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <GlassCard style={{ padding: '32px 36px' }}>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {FIELDS.map(({ id, label, type }) => (
-              <div key={id}>
-                <label className="text-sm font-medium text-fg-muted block mb-1.5">{label}</label>
-                <input
-                  type={type} id={id} name={id}
-                  value={formData[id]} onChange={handleChange} required
-                  className="glass-input"
-                />
-              </div>
-            ))}
-
-            <div>
-              <label className="text-sm font-medium text-fg-muted block mb-1.5">Message</label>
-              <textarea
-                id="message" name="message"
-                value={formData.message} onChange={handleChange} required
-                rows={4} className="glass-input resize-y"
-              />
-            </div>
-
-            <motion.button
-              type="submit"
-              disabled={status.type === 'loading'}
-              className="btn-accent mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              {status.type === 'loading' ? 'Sending...' : 'Send Message'}
-            </motion.button>
-
-            {status.message && (
-              <p className={`text-center text-sm ${
-                status.type === 'success' ? 'text-green-400'
-                : status.type === 'error' ? 'text-red-400'
-                : 'text-fg-muted'
-              }`}>
-                {status.message}
-              </p>
-            )}
-          </form>
-        </GlassCard>
-
-        <GlassCard style={{ padding: '32px 36px' }}>
-          <h3 className="font-display font-bold text-xl text-fg mb-3">Let's connect</h3>
-          <p className="text-fg-muted leading-relaxed mb-6">
-            I'm always open to chatting about new opportunities, interesting
-            problems, or anything you're building.
+export default function Contact() {
+  return (
+    <section id="contact" className="px-5 pb-10 pt-28 md:px-10 md:pt-32">
+      <div className="grid gap-14 md:grid-cols-12">
+        <div className="md:col-span-6">
+          <h2 className="text-[64px] font-extrabold leading-[.9] tracking-[-0.04em] md:text-[96px]">Say hi.</h2>
+          <p className="mt-6 max-w-[40ch] text-[20px] font-light leading-[1.5]">
+            Open to internships and new-grad roles, and happy to talk about anything you're building.
           </p>
-
-          <div className="flex flex-col gap-4">
-            {SOCIALS.map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-fg-muted hover:text-accent transition-colors text-sm font-medium"
-              >
-                <Icon size={18} />
-                {label}
-              </a>
+          <a href={`mailto:${EMAIL}`} className="link-line mt-8 break-all text-[22px] md:text-[26px]">{EMAIL}</a>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
+            {SOCIALS.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="link-line">
+                  {label} <FiArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
             ))}
+            <li>
+              <a href={RESUME.href} download={RESUME.filename} className="link-line">
+                Resume <FiDownload aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+        </div>
+        {FORM_READY && (
+          <div className="md:col-span-6 md:pt-4">
+            <MessageForm />
           </div>
-
-          <a
-            href={resumePdf}
-            download="Tanner_Bronson_Resume.pdf"
-            className="btn-outline inline-block mt-6"
-          >
-            Download Resume
-          </a>
-        </GlassCard>
+        )}
       </div>
 
-      <p className="text-center text-fg-muted text-xs mt-16 pb-8">
-        © {new Date().getFullYear()} Tanner Bronson. Built with React & Tailwind.
-      </p>
+      <footer className="rule mt-28 flex flex-wrap justify-between gap-4 pt-6 md:mt-40">
+        <p className="text-[15px] font-light text-dim">© {new Date().getFullYear()} Tanner Bronson</p>
+        <p className="text-[15px] font-light text-dim">Sky rendered live, dithered through a 4×4 Bayer matrix</p>
+      </footer>
     </section>
   );
 }

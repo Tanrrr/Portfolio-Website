@@ -1,100 +1,42 @@
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import headshot from '../images/me4.jpg';
-import resumePdf from '../images/resume.pdf';
+import { FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import { RESUME } from '../data/site';
+import { PROJECTS } from '../data/projects';
 
-const SOCIALS = [
-  { href: 'https://github.com/Tanrrr', icon: FaGithub, label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/tanner-bronson-04399b238/', icon: FaLinkedin, label: 'LinkedIn' },
-  { href: 'mailto:tanrrrbronson@gmail.com', icon: FaEnvelope, label: 'Email' },
-];
+const iceiq = PROJECTS.find(p => p.id === 'iceiq');
 
 export default function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden px-6 pt-24">
-      <div
-        className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-30 blur-3xl animate-mesh-drift pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #00d4ff 0%, transparent 70%)' }}
-      />
-      <div
-        className="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full opacity-20 blur-3xl animate-mesh-drift pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #00d4ff 0%, transparent 70%)', animationDelay: '-7s' }}
-      />
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-8 pt-28 md:px-10 md:pb-10">
+      <h1 className="hero-word select-none font-extrabold uppercase leading-[.8] text-bone">
+        <span className="sr-only">Tanner </span>Bronson
+      </h1>
 
-      <div className="relative max-w-4xl mx-auto w-full flex flex-col md:flex-row items-center gap-10">
-        <motion.img
-          src={headshot}
-          alt="Tanner Bronson"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
-          className="w-32 h-32 md:w-40 md:h-40 rounded-full object-cover border border-glass-border shadow-glass-lg flex-shrink-0"
-        />
-
-        <div>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="heading-accent text-4xl md:text-6xl font-bold leading-tight mb-3"
-          >
-            Tanner Bronson
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-fg-muted font-medium mb-4"
-          >
-            Software Engineer
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-base text-fg-muted leading-relaxed max-w-xl mb-8"
-          >
-            I build full-stack and cloud-native applications — most recently a
-            serverless SaaS analytics platform and internal tooling at Amazon.
-            Based in Edmonton, Alberta.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="flex flex-wrap gap-4 mb-8"
-          >
-            <a href="#iceiq" className="btn-accent">View My Work</a>
-            <a href="#contact" className="btn-outline">Get in Touch</a>
-            <a href={resumePdf} download="Tanner_Bronson_Resume.pdf" className="btn-outline">
-              Download Resume
+      <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-[44rem]">
+          <p className="text-[24px] font-extralight leading-snug md:text-[30px] md:leading-[1.25]">
+            Ships serverless products people actually use. Ex&#8209;Amazon intern, UAlberta CS.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={RESUME.href} download={RESUME.filename} className="btn btn-solid">
+              Resume <FiDownload aria-hidden="true" size={16} />
             </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.5 }}
-            className="flex gap-5"
-          >
-            {SOCIALS.map(({ href, icon: Icon, label }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="text-fg-muted hover:text-accent transition-colors"
-              >
-                <Icon size={22} />
-              </a>
-            ))}
-          </motion.div>
+            <a href="#contact" className="btn btn-ghost">Contact</a>
+          </div>
         </div>
+
+        <a href="#iceiq" className="group inline-flex flex-wrap items-baseline gap-x-2 text-[17px] font-light md:justify-end">
+          <span>Now showing</span>
+          <span className="inline-flex items-center gap-1 font-semibold text-signal">
+            {iceiq.title}
+            <FiArrowUpRight aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
+          <span className="whitespace-nowrap text-bone/80">
+            <span className="font-mono tabular-nums">{iceiq.metrics[0].value}</span> users · <span className="font-mono tabular-nums">{iceiq.metrics[1].value}</span>/mo
+          </span>
+        </a>
       </div>
+
+      <p className="mt-10 font-mono text-[13px] tabular-nums text-dim">Edmonton, AB · 53.55° N 113.49° W</p>
     </section>
   );
 }
