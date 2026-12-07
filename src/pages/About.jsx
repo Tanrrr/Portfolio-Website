@@ -2,7 +2,7 @@ const SKILLS = [
   { category: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'C', 'C#', 'C++', 'SQL'] },
   { category: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Selenium'] },
   { category: 'Cloud & data', items: ['AWS Lambda', 'API Gateway', 'DynamoDB', 'SQS', 'Supabase', 'DuckDB', 'MySQL', 'SQLite', 'Firebase'] },
-  { category: 'Data & tools', items: ['pandas', 'LightGBM', 'Playwright', 'Git', 'Figma'] },
+  { category: 'Data & tools', items: ['pandas', 'LightGBM', 'Playwright', 'Docker', 'Linux', 'Git', 'Figma'] },
 ];
 
 export default function About() {

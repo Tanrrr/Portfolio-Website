@@ -33,6 +33,15 @@ export const PROJECTS = [
     outcome: "Seven kinds of devices behind one live dashboard, with zero npm dependencies.",
   },
   {
+    id: "tanner-server",
+    title: "Tanner-Server",
+    tagline: "Self-hosted home server and dashboard",
+    description:
+      "A Debian box running a dozen Dockerized services (media, photos, password manager, DNS ad-blocking, game servers) behind Caddy and Tailscale, with uptime monitoring that alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
+    stack: ["Debian", "Docker", "Caddy", "Tailscale", "Uptime Kuma", "Glances"],
+    outcome: "A dozen Dockerized services behind Caddy and Tailscale, with uptime alerts to Discord and a custom dashboard reading live GPU, drive and per-app load.",
+  },
+  {
     id: "draftnight",
     title: "DraftNight",
     tagline: "Fantasy draft lottery platform",
