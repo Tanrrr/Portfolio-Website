@@ -27,6 +27,7 @@ uniform vec3 uGlow;
 uniform float uGlowAmt;
 uniform float uGlowX;     // where the sun's glow meets the horizon: west left, east right
 uniform float uStarVis;   // stars fade out as the sky brightens
+uniform float uDepth;     // 0 through the hero, 1 below it: past the hero the sky is always the colourful dusk
 
 float bayer(vec2 a){
   a = floor(mod(a, 4.));
@@ -56,15 +57,21 @@ void main(){
   float t = uTime * .025;
   float f = noise(uv * 3. + vec2(t, -t * .6)) * .6 + noise(uv * 7. - vec2(t * 1.4, 0.)) * .3;
 
+  vec3 teal  = vec3(.30, .50, .60);
+  vec3 blue  = vec3(.23, .26, .60);
+  vec3 pink  = vec3(.88, .14, .29);
   vec3 navy  = vec3(.08, .09, .20);
   vec3 night = vec3(.035, .04, .075);
 
-  // zenith down to horizon, then the sun's glow: widest at the horizon, reaching up the sky on its side
-  vec3 col = mix(uZenith, uHorizon, smoothstep(0., .75, uv.y + f * .25));
+  // the hero's sky is live: zenith down to horizon, then the sun's glow, widest at the horizon and reaching up on its side
+  vec3 live = mix(uZenith, uHorizon, smoothstep(0., .75, uv.y + f * .25));
   float gx = (uv.x - uGlowX) * aspect;
   float glow = exp(-gx * gx * .55) * (.5 + .5 * smoothstep(0., .75, uv.y));
-  glow = clamp(glow * (.6 + f * .9), 0., 1.);
-  col = mix(col, uGlow, glow * uGlowAmt);
+  live = mix(live, uGlow, clamp(glow * (.6 + f * .9), 0., 1.) * uGlowAmt);
+  // deeper in the page (section bands, the closing rise at contact) the sky is always the signature dusk
+  vec3 dusk = mix(teal, blue, smoothstep(0., .5, uv.x + f * .3));
+  dusk = mix(dusk, pink, smoothstep(.45, .95, uv.x * .9 + (1. - uv.y) * .2 + f * .4) * .85);
+  vec3 col = mix(live, dusk, smoothstep(0., 1., uDepth));
   col = mix(col, navy, smoothstep(.45, 1., uv.y + f * .1));
 
   // scrolling sinks the camera: the sky drains toward night so reading text sits on dark
@@ -75,7 +82,7 @@ void main(){
   float band = max(max(exp(-dy.x * dy.x), exp(-dy.y * dy.y)), max(exp(-dy.z * dy.z), exp(-dy.w * dy.w)));
   float local = sink * (1. - band * .8);
   // keep a faint indigo/pink dither alive behind reading text instead of flat black
-  vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + uGlow * .08 * uGlowAmt * exp(-gx * gx * .3);
+  vec3 deep = mix(night, navy * 1.25, .35 + f * .55) + pink * .07 * smoothstep(.55, 1., uv.x + f * .3);
   // a hovered project tints the deep sky toward its hue
   deep = mix(deep, mix(deep, uTint, .45 + f * .35), uTintAmt * .3);
   col = mix(col, deep, local);
@@ -144,6 +151,7 @@ export default function DitherSky() {
 
     const u = name => gl.getUniformLocation(program, name);
     const uRes = u('uRes'), uMouse = u('uMouse'), uTime = u('uTime'), uScroll = u('uScroll'), uLens = u('uLens');
+    const uDepth = u('uDepth');
     const uBands = u('uBands'), uVh = u('uVh'), uTint = u('uTint'), uTintAmt = u('uTintAmt');
 
     // star map lives in a luminance texture sized to the sky canvas; rebuilt on resize and once a minute as the sky turns
@@ -214,6 +222,8 @@ export default function DitherSky() {
       gl.uniform1f(uLens, lens);
       gl.uniform1f(uTime, reduced ? 0 : (now - start) / 1000);
       gl.uniform1f(uScroll, Math.min(Math.max(scroll, 0), 1));
+      // swap skies only after the hero sky has fully sunk to night (~1 viewport down), so the two never visibly mix
+      gl.uniform1f(uDepth, Math.min(Math.max((window.scrollY / vh - 1) / 0.5, 0), 1));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
