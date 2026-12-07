@@ -19,16 +19,16 @@ function Featured() {
         <span className="font-bold">{featured.metrics[1].value}</span> a month to run.
       </p>
 
-      {/* the real app, dissolving into the sky through the same Bayer dither on its bottom and right edges */}
-      <figure className="-mr-5 md:-mr-10 lg:col-span-12">
+      {/* the real app, framed as a window into it */}
+      <figure className="lg:col-span-12">
         <img
           src={iceiqShot}
-          alt="IceIQ league overview: your weekly matchup, a week-by-week season strip, league standings, and what moved since last week."
+          alt="IceIQ league overview: your weekly matchup and a week-by-week season strip."
           width="1440"
-          height="900"
+          height="660"
           loading="lazy"
           decoding="async"
-          className="w-full max-w-[1280px]"
+          className="aspect-[5/4] w-full border border-bone/15 object-cover object-left-top md:aspect-auto shadow-[0_40px_120px_-40px_rgba(0,0,0,.9)]"
         />
         <figcaption className="mt-3 text-[15px] font-light text-dim">League overview, shown with sample league data.</figcaption>
       </figure>

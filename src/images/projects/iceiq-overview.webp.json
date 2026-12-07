@@ -1,4 +1,4 @@
 {
-  "prompt": "Sourced, not generated: real IceIQ app screenshot (Example League sample data) from the IceIQ repo, docs/superpowers/previous/closeouts/assets/ledger-3e-app-overview-dark.jpeg. Post-processed: bottom 30% and right 18% dissolved to transparency through a 4x4 Bayer matrix in 4px cells, to match the site sky.\n",
+  "prompt": "Sourced, not generated: real IceIQ app screenshot (Example League sample data) from the IceIQ repo, docs/superpowers/previous/closeouts/assets/ledger-3e-app-overview-dark.jpeg. Post-processed: cropped to the top 660px (header, matchup, season strip).\n",
   "createdAt": "2026-12-07T02:51:35.685Z"
 }
