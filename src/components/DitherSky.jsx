@@ -87,7 +87,9 @@ void main(){
   // stars live only in open sky; they would read as stray punctuation inside text runs
   float sv = texture2D(uStars, vec2(gl_FragCoord.x / uRes.x, 1. - gl_FragCoord.y / uRes.y)).r;
   float star = sv * step(uv.y, .65) * (1. - smoothstep(0., .3, sink));
-  star *= .75 + .25 * sin(uTime * 1.3 + hash(cell + 3.) * 6.28);
+  // scintillation: each star flickers at its own rate, two out-of-step sines so it never reads as a metronome
+  float ph = hash(cell + 3.) * 6.28, rate = 1.2 + hash(cell + 7.) * 2.4;
+  star *= .55 + .45 * (.5 + .25 * sin(uTime * rate + ph) + .25 * sin(uTime * rate * 2.7 + ph * 1.7));
   q = mix(q, vec3(1.), clamp(star, 0., 1.));
 
   gl_FragColor = vec4(q, 1.);
